@@ -150,6 +150,24 @@ const SEO = {
       'Results captured straight from lab analyzers into patient reports — no re-typing. Built for clinic labs and diagnostic centres.',
     canonical: 'https://www.aadhiraiinnovations.com/products/lab-management',
   },
+  '/products/purchase-register': {
+    title: 'Purchase Register — Construction Purchase Order & Site Workbook Software | Aadhirai Innovations',
+    description:
+      'Purchase software for construction sites — read vendor bills from a photo or PDF, make indents and purchase/work orders with per-site numbering, compare quotations, and keep the site workbook and stock register. Web and Android app.',
+    ogTitle: 'Purchase Register — Construction Site Purchasing | Aadhirai Innovations',
+    ogDescription:
+      'From a photo of the shop bill to the PO, indent, quotation comparison, and site workbook. Download the Android app.',
+    canonical: 'https://www.aadhiraiinnovations.com/products/purchase-register',
+  },
+  '/products/moi-book': {
+    title: 'Moi Book (மொய் புத்தகம்) — Tamil Moi Register App for Functions | Aadhirai Innovations',
+    description:
+      'Record moi at weddings and family functions by speaking in Tamil — names, villages, amounts, and jewels. Final list by village as PDF, WhatsApp, or Excel; tracks what to return. Works offline. Coming soon on Google Play.',
+    ogTitle: 'Moi Book — Tamil Moi Register App | Aadhirai Innovations',
+    ogDescription:
+      'Just speak. Record moi names, villages, amounts, and jewels on your phone — no notebook needed.',
+    canonical: 'https://www.aadhiraiinnovations.com/products/moi-book',
+  },
   '/founder': {
     title: 'Founder | Aadhirai Innovations — Enterprise Software Company, Tamil Nadu',
     description:

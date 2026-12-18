@@ -219,6 +219,8 @@ const productSlugs = [
   'transport-logistics',
   'clinic-pharmacy',
   'lab-management',
+  'purchase-register',
+  'moi-book',
 ]
 
 const FLAGSHIP_PRODUCT_SLUGS = new Set(['hr-inventory', 'transport-logistics'])

@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, MessageCircle } from 'lucide-react'
+import { ArrowLeft, ArrowRight, MessageCircle, Download, Clock } from 'lucide-react'
 import Container from '../components/ui/Container'
 import products from '../data/products'
 import { useNoIndex } from '../hooks/useNoIndex.js'
@@ -60,6 +60,31 @@ function Eyebrow({ children, light = false }) {
     >
       {children}
     </span>
+  )
+}
+
+/* ─── Mobile app download (or "coming soon") ─────────────────────────────── */
+function AppDownload({ app, block = false }) {
+  if (!app) return null
+  const Icon = app.url ? Download : Clock
+  const cls = block
+    ? 'flex items-center justify-center gap-2 rounded-sm border border-white/20 py-4 text-[13px] font-semibold text-white/85 transition-all hover:border-white/40 hover:text-white'
+    : 'inline-flex items-center gap-2 rounded-sm border border-white/20 px-7 py-[13px] text-[13px] font-semibold text-white/85 transition-all hover:border-white/40 hover:text-white'
+  return (
+    <div className={block ? 'flex flex-col gap-1.5' : 'inline-flex flex-col gap-1.5'}>
+      {app.url ? (
+        <a href={app.url} download className={cls}>
+          <Icon className="h-4 w-4" strokeWidth={2} />
+          {app.label}
+        </a>
+      ) : (
+        <span className={`${cls} cursor-default`} aria-disabled="true">
+          <Icon className="h-4 w-4" strokeWidth={2} />
+          {app.label}
+        </span>
+      )}
+      {app.note && <span className={`text-[11.5px] text-white/38 ${block ? 'text-center' : ''}`}>{app.note}</span>}
+    </div>
   )
 }
 
@@ -167,6 +192,7 @@ function ProductPage() {
               >
                 {product.ctaLabel || 'View demo'}
               </a>
+              <AppDownload app={product.app} />
             </motion.div>
 
             {product.demoCredentials && (
@@ -416,6 +442,7 @@ function ProductPage() {
                 {product.ctaLabel ? product.ctaLabel : 'View live demo'}
                 <ArrowRight className="h-4 w-4" strokeWidth={2} />
               </a>
+              <AppDownload app={product.app} block />
             </motion.div>
           </div>
         </Container>

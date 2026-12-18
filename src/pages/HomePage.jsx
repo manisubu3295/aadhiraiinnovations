@@ -99,6 +99,20 @@ const customSoftware = [
     desc: 'Quotation-to-invoice conversion, live GPS driver tracking, delivery job tracking, and fleet management for transport companies.',
     href: '/products/transport-logistics',
   },
+  {
+    num: '06',
+    title: 'Purchase Register',
+    tag: 'Construction · Android app',
+    desc: 'Photograph a vendor bill and get the indent, purchase or work order, quotation comparison, and site workbook — for every construction site.',
+    href: '/products/purchase-register',
+  },
+  {
+    num: '07',
+    title: 'Moi Book',
+    tag: 'Tamil · Android app',
+    desc: 'Record moi at weddings and family functions by speaking in Tamil — final list by village, and what to return to whom. Coming soon on Google Play.',
+    href: '/products/moi-book',
+  },
 ]
 
 /* Tier 3 — Software company / backend engineering (tertiary) */
