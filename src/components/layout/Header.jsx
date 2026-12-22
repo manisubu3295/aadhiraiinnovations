@@ -44,9 +44,17 @@ const NAV = [
     href: '/tools',
   },
   {
-    key: 'webinar',
-    label: 'Webinar',
-    href: '/webinar',
+    key: 'elearning',
+    label: 'E-learning',
+    groups: [
+      {
+        items: [
+          { label: 'AI course for beginners', desc: 'How AI works and how to use it well · ₹99 for 1 year', href: '/ai-course' },
+          { label: 'AI course in Tamil', desc: 'தமிழில் AI கற்றுக்கொள்ளுங்கள்', href: '/ai-course/tamil' },
+          { label: 'Try two lessons free', desc: 'Opens the course · no sign-up needed', href: 'https://learn.aadhiraiinnovations.com/course.html', isAnchor: true },
+        ],
+      },
+    ],
   },
   {
     key: 'company',

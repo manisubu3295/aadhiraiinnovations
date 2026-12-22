@@ -10,6 +10,7 @@ import { fileURLToPath } from 'url'
 import { states } from './src/data/locationSlugs.js'
 import { states as hrmStates } from './src/data/hrmLocationSlugs.js'
 import { states as transportStates } from './src/data/transportLocationSlugs.js'
+import { aiStates } from './src/data/aiCourseLocations.js'
 import blogPosts from './src/data/blogPosts.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -34,7 +35,6 @@ const staticPages = [
   { path: '/case-studies', lastmod: today, priority: '0.7', changefreq: 'monthly' },
   { path: '/blog', lastmod: today, priority: '0.7', changefreq: 'weekly' },
   { path: '/resources', lastmod: today, priority: '0.6', changefreq: 'monthly' },
-  { path: '/webinar', lastmod: today, priority: '0.6', changefreq: 'monthly' },
   { path: '/careers', lastmod: today, priority: '0.4', changefreq: 'monthly' },
   { path: '/contact', lastmod: today, priority: '0.7', changefreq: 'monthly' },
   { path: '/tools', lastmod: today, priority: '0.6', changefreq: 'monthly' },
@@ -311,12 +311,21 @@ const transportDistrictPages = transportStates.flatMap(({ districts }) =>
   }))
 )
 
+// E-learning: AI course (English + Tamil) and its state/district pages across India.
+const aiCoursePages = [
+  { path: '/ai-course', lastmod: today, priority: '0.9', changefreq: 'weekly' },
+  { path: '/ai-course/tamil', lastmod: today, priority: '0.9', changefreq: 'weekly' },
+  ...aiStates.map(({ stateSlug }) => ({ path: `/ai-course/state/${stateSlug}`, lastmod: today, priority: '0.7', changefreq: 'monthly' })),
+  ...aiStates.flatMap(({ districts }) => districts.map(({ slug }) => ({ path: `/ai-course/${slug}`, lastmod: today, priority: '0.5', changefreq: 'monthly' }))),
+]
+
 // Combine all pages
 const allPages = [
   ...staticPages, ...toolPages, ...productPages, ...blogPages,
   ...locationHubPage, ...statePages, ...districtPages,
   ...hrmLocationHubPage, ...hrmStatePages, ...hrmDistrictPages,
   ...transportLocationHubPage, ...transportStatePages, ...transportDistrictPages,
+  ...aiCoursePages,
 ]
 
 // Generate XML
@@ -347,6 +356,10 @@ if (!fs.existsSync(publicDir)) {
 }
 
 fs.writeFileSync(outputPath, sitemap, 'utf8')
+// `npm run build` runs vite first, which has already copied public/ into dist/, so also write the
+// fresh sitemap into dist/ — otherwise the live site would keep serving the previous build's sitemap.
+const distDir = path.join(path.dirname(publicDir), 'dist')
+if (fs.existsSync(distDir)) fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemap, 'utf8')
 
 console.log(`✅ Sitemap generated successfully!`)
 console.log(`📍 Location: public/sitemap.xml`)

@@ -9,8 +9,28 @@
       "destination": "https://support.aadhiraiinnovations.com/api/$1"
     },
     {
+      "source": "/ai-course",
+      "destination": "/ai-course/index.html"
+    },
+    {
+      "source": "/ai-course/:path*",
+      "destination": "/ai-course/:path*/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/webinar",
+      "destination": "/ai-course",
+      "permanent": true
+    },
+    {
+      "source": "/webinar/:path*",
+      "destination": "/ai-course",
+      "permanent": true
     }
   ]
 }

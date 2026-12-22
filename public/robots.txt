@@ -28,6 +28,39 @@ Allow: /
 User-agent: Slurp
 Allow: /
 
+# AI search and answer engines: allowed, so ChatGPT, Claude, Perplexity, Gemini and Copilot can
+# read and cite our pages (generative engine optimisation). Plain-text summary for them: /llms.txt
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 # Block bad bots
 User-agent: MJ12bot
 Disallow: /

@@ -327,13 +327,13 @@ const SEO = {
     ogDescription: 'Free tools and downloadable guides for pharmacy and business operations.',
     canonical: 'https://www.aadhiraiinnovations.com/resources',
   },
-  '/webinar': {
-    title: 'Webinar — NextGen Builder Session 01 | Aadhirai Innovations',
+  '/ai-course': {
+    title: 'AI Course for Beginners in India (Tamil & English), ₹99 | The Guessing Machine',
     description:
-      'Join NextGen Builder Session 01, a live technical webinar covering requirement gathering, technology selection, database design, architecture, build & testing, and DevOps.',
-    ogTitle: 'Webinar | Aadhirai Innovations',
-    ogDescription: 'A live technical webinar on building production-grade software, from requirement gathering to architecture and DevOps.',
-    canonical: 'https://www.aadhiraiinnovations.com/webinar',
+      'Learn how AI works and how to use ChatGPT, Gemini and other AI tools well. 20 short lessons with live AI practice, games and a verifiable certificate, in English and Tamil. ₹99 for 1 year.',
+    ogTitle: 'AI Course for Beginners, in Tamil & English | Aadhirai Innovations',
+    ogDescription: 'How AI really works and how to use it well. 20 lessons, live AI practice, certificate. ₹99 for 1 year.',
+    canonical: 'https://www.aadhiraiinnovations.com/ai-course',
   },
   '/tools/percentage-calculator': {
     title: 'Percentage Calculator — Find X% of a Number | Aadhirai Innovations',
@@ -1308,19 +1308,24 @@ function SiteLayout() {
      else (including every dynamic city/state/district page) falls back to the homepage's
      tags here until/unless its own page-level Helmet overrides them. */
   const seoConfig = SEO[pathname] ?? DEFAULT_SEO
+  // AI course pages set every tag themselves. On React 19 these fallback tags are not replaced by a
+  // page's own <Helmet> but added next to it, which would give those pages two canonicals.
+  const pageOwnsSeo = pathname.startsWith('/ai-course')
 
   return (
     <div className="min-h-screen bg-white text-[#0B1F3A]">
-      <Helmet>
-        <title>{seoConfig.title}</title>
-        <meta name="description" content={seoConfig.description} />
-        <meta property="og:title" content={seoConfig.ogTitle} />
-        <meta property="og:description" content={seoConfig.ogDescription} />
-        <meta property="og:url" content={seoConfig.canonical} />
-        <meta name="twitter:title" content={seoConfig.ogTitle} />
-        <meta name="twitter:description" content={seoConfig.ogDescription} />
-        <link rel="canonical" href={seoConfig.canonical} />
-      </Helmet>
+      {!pageOwnsSeo && (
+        <Helmet>
+          <title>{seoConfig.title}</title>
+          <meta name="description" content={seoConfig.description} />
+          <meta property="og:title" content={seoConfig.ogTitle} />
+          <meta property="og:description" content={seoConfig.ogDescription} />
+          <meta property="og:url" content={seoConfig.canonical} />
+          <meta name="twitter:title" content={seoConfig.ogTitle} />
+          <meta name="twitter:description" content={seoConfig.ogDescription} />
+          <link rel="canonical" href={seoConfig.canonical} />
+        </Helmet>
+      )}
 
       <Header />
       <main>

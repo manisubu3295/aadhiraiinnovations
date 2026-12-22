@@ -7,7 +7,7 @@
     "postinstall": "prisma generate",
     "dev": "vite",
     "server": "node server.js",
-    "build": "vite build && node generate-sitemap.js",
+    "build": "vite build && node generate-sitemap.js && node scripts/prerender-ai-course.js",
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "node --test server",

@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import SiteLayout from './components/layout/SiteLayout'
 import HomePage from './pages/HomePage'
 import FounderPage from './pages/FounderPage'
@@ -32,7 +32,9 @@ const CaseStudiesPage      = lazy(() => import('./pages/CaseStudiesPage'))
 const PricingPage          = lazy(() => import('./pages/PricingPage'))
 const CareersPage          = lazy(() => import('./pages/CareersPage'))
 const ResourcesPage        = lazy(() => import('./pages/ResourcesPage'))
-const WebinarPage          = lazy(() => import('./pages/WebinarPage'))
+const AiCoursePage         = lazy(() => import('./pages/AiCoursePage'))
+const AiCourseStatePage    = lazy(() => import('./pages/AiCourseLocationPage').then((m) => ({ default: m.AiCourseStatePage })))
+const AiCourseDistrictPage = lazy(() => import('./pages/AiCourseLocationPage').then((m) => ({ default: m.AiCourseDistrictPage })))
 const ProductPage          = lazy(() => import('./pages/ProductPage'))
 const LocalSEOPage         = lazy(() => import('./pages/LocalSEOPage'))
 const PharmacyLocationsHubPage = lazy(() => import('./pages/PharmacyLocationsHubPage'))
@@ -318,10 +320,15 @@ function App() {
           path="/resources"
           element={<Suspense fallback={<PageLoader />}><ResourcesPage /></Suspense>}
         />
-        <Route
-          path="/webinar"
-          element={<Suspense fallback={<PageLoader />}><WebinarPage /></Suspense>}
-        />
+        {/* The old webinar page now points to the e-learning course (the server also sends a 301). */}
+        <Route path="/webinar" element={<Navigate to="/ai-course" replace />} />
+
+        {/* E-learning: AI course for beginners, in English and Tamil, with state and district pages
+            across India. More specific routes (tamil, state) come before the :city catch-all. */}
+        <Route path="/ai-course" element={<Suspense fallback={<PageLoader />}><AiCoursePage /></Suspense>} />
+        <Route path="/ai-course/tamil" element={<Suspense fallback={<PageLoader />}><AiCoursePage lang="ta" /></Suspense>} />
+        <Route path="/ai-course/state/:stateSlug" element={<Suspense fallback={<PageLoader />}><AiCourseStatePage /></Suspense>} />
+        <Route path="/ai-course/:city" element={<Suspense fallback={<PageLoader />}><AiCourseDistrictPage /></Suspense>} />
 
         {/* National pharmacy-software local SEO — hub -> state -> district. More specific
             routes (hub, state) must come before the single-segment :city catch-all. */}

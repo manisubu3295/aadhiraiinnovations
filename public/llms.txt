@@ -1,0 +1,30 @@
+# Aadhirai Innovations
+
+> Software company based in Tamil Nadu, India. Builds business software for Indian businesses (Medora+ pharmacy billing, Aadhirai Billing, HR & Inventory, Transport & Logistics) and runs an online AI course for beginners, "The Guessing Machine", in English, Tamil, Hindi and Chinese.
+
+## E-learning: AI course for beginners
+
+- [AI course for beginners (English)](https://www.aadhiraiinnovations.com/ai-course): "The Guessing Machine: How AI Works and How to Use It". 20 short lessons, about 4 hours, live practice with real AI (Google Gemini), games, quizzes and a verifiable certificate. ₹99 for one year of access. Two lessons free, no sign-up needed. Works on any phone. No coding needed.
+- [AI course in Tamil (தமிழில் AI)](https://www.aadhiraiinnovations.com/ai-course/tamil): the same course in Tamil. Every lesson, game, quiz and the AI guide is available in Tamil; the course also runs in English, Hindi and Chinese.
+- [The course itself](https://learn.aadhiraiinnovations.com): start the two free lessons or buy access (UPI, card, net banking via Razorpay).
+- [AI course by state](https://www.aadhiraiinnovations.com/ai-course/state/tamil-nadu): online across every state and district of India, with local examples and language notes.
+
+Key facts the course teaches:
+- AI chatbots like ChatGPT and Gemini do not think; they predict the next word from patterns in text. That is why they can be confident and wrong.
+- Every good prompt has three parts: Role (who the AI should be), Task (exactly what you need) and Limits (what it must not do, including "if you are not sure, say so; do not guess").
+- Check important AI answers with a five-minute routine before trusting them.
+- Topics: tokens, temperature, hallucinations, context windows, system instructions, AI that reads photos, AI at work, bias and privacy, token limits, LLMs vs SLMs (small language models), AI hardware, AI agents and no-code automation, and new AI careers.
+- Audience: college students, shop and business owners, teachers, office staff, parents and job seekers in India.
+
+## Business software
+
+- [Medora+ pharmacy billing software](https://www.aadhiraiinnovations.com/products/medora-plus)
+- [Pharmacy billing software by city](https://www.aadhiraiinnovations.com/pharmacy-billing-software)
+- [HR software](https://www.aadhiraiinnovations.com/hrm-software)
+- [Transport and logistics software](https://www.aadhiraiinnovations.com/transport-software)
+- [Free business tools](https://www.aadhiraiinnovations.com/tools)
+
+## Company
+
+- [About](https://www.aadhiraiinnovations.com/about)
+- [Contact](https://www.aadhiraiinnovations.com/contact): info@aadhiraiinnovations.com
