@@ -17,6 +17,10 @@
       "destination": "/ai-course/:path*/index.html"
     },
     {
+      "source": "/moibook/privacy",
+      "destination": "/moibook/privacy/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
