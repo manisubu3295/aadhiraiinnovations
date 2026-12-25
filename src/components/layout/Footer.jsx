@@ -99,6 +99,8 @@ function Footer() {
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-slate-400 mb-5">E-learning</p>
               <ul className="space-y-3 mb-8">
+                <li><a href="https://learn.aadhiraiinnovations.com/" className="text-[13.5px] text-slate-500 hover:text-[#0B1F3A] transition-colors">All Courses</a></li>
+                <li><a href="https://learn.aadhiraiinnovations.com/ai-scam-safety" className="text-[13.5px] text-slate-500 hover:text-[#0B1F3A] transition-colors">AI Scam Safety Course</a></li>
                 <li><Link to="/ai-course"                      className="text-[13.5px] text-slate-500 hover:text-[#0B1F3A] transition-colors">AI Course for Beginners</Link></li>
                 <li><Link to="/ai-course/tamil"                className="text-[13.5px] text-slate-500 hover:text-[#0B1F3A] transition-colors">AI Course in Tamil</Link></li>
                 <li><Link to="/ai-course/state/tamil-nadu"     className="text-[13.5px] text-slate-500 hover:text-[#0B1F3A] transition-colors">AI Course in Tamil Nadu</Link></li>

@@ -93,6 +93,7 @@ function AiCoursePage({ lang = 'en' }) {
               <li key={f} className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-[#1E5753]" />{f}</li>
             ))}
           </ul>
+          <p className="mt-6 text-sm"><a className="text-[#1E5753] underline" href="https://learn.aadhiraiinnovations.com/">{ta ? 'எங்கள் எல்லாப் பாடநெறிகளையும் பாருங்கள்' : 'See all our courses'}</a></p>
           {ta
             ? <p className="mt-6 text-sm"><Link className="text-[#1E5753] underline" to={COURSE_PATH} hrefLang="en">{TA.enLink}</Link></p>
             : <p className="mt-6 text-sm"><Link className="text-[#1E5753] underline" to={`${COURSE_PATH}/tamil`} hrefLang="ta" lang="ta">இந்தப் பக்கத்தைத் தமிழில் படிக்க</Link></p>}

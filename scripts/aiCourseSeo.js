@@ -49,6 +49,7 @@ function mainPage(ta) {
 ${Q.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('\n')}
 <h2>${ta ? 'இந்தியாவின் எந்த இடத்திலிருந்தும் கற்கலாம்' : 'Learn from anywhere in India'}</h2>
 ${li(aiStates.map((s) => `<a href="${COURSE_PATH}/state/${s.stateSlug}">${esc(s.state)}</a>`))}
+<p><a href="https://learn.aadhiraiinnovations.com/">${ta ? 'எங்கள் எல்லாப் பாடநெறிகளையும் பாருங்கள்' : 'See all our courses'}</a></p>
 <p><a href="${COURSE_PATH}${ta ? '' : '/tamil'}">${ta ? 'Read this page in English' : 'இந்தப் பக்கத்தைத் தமிழில் படிக்க'}</a></p>
 </article>`
   return page({
@@ -65,7 +66,7 @@ function placePage(data, crumbs, links, linksTitle) {
 <p>${crumbs.map((c) => `<a href="${c.url.replace(SITE, '') || '/'}">${esc(c.name)}</a>`).join(' / ')}</p>
 <h1>${esc(data.h1)}</h1>
 <p>${esc(data.intro)}</p>
-<p><a href="${course.trialUrl}">Try two lessons free</a> · <a href="${COURSE_PATH}">About the course</a></p>
+<p><a href="${course.trialUrl}">Try two lessons free</a> · <a href="${COURSE_PATH}">About the course</a> · <a href="https://learn.aadhiraiinnovations.com/">All courses</a></p>
 <h2>How people in ${esc(data.place)} can use AI, the right way</h2>
 ${li(data.uses.map((u) => `<strong>${esc(u.who)}</strong>: “${esc(u.task)}”`))}
 <h2>Your language</h2><p>${esc(data.langNote)}</p>

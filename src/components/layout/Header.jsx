@@ -49,9 +49,10 @@ const NAV = [
     groups: [
       {
         items: [
+          { label: 'All courses', desc: 'Our e-learning home · two lessons free in every course', href: 'https://learn.aadhiraiinnovations.com/', isAnchor: true },
+          { label: 'AI scam safety course', desc: 'Spot fake voices, videos and messages · ₹99', href: 'https://learn.aadhiraiinnovations.com/ai-scam-safety', isAnchor: true },
           { label: 'AI course for beginners', desc: 'How AI works and how to use it well · ₹99 for 1 year', href: '/ai-course' },
           { label: 'AI course in Tamil', desc: 'தமிழில் AI கற்றுக்கொள்ளுங்கள்', href: '/ai-course/tamil' },
-          { label: 'Try two lessons free', desc: 'Opens the course · no sign-up needed', href: 'https://learn.aadhiraiinnovations.com/course.html', isAnchor: true },
         ],
       },
     ],

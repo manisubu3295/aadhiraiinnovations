@@ -2,11 +2,16 @@
 
 > Software company based in Tamil Nadu, India. Builds business software for Indian businesses (Medora+ pharmacy billing, Aadhirai Billing, HR & Inventory, Transport & Logistics) and runs an online AI course for beginners, "The Guessing Machine", in English, Tamil, Hindi and Chinese.
 
+## E-learning
+
+- [All courses](https://learn.aadhiraiinnovations.com/): the e-learning home page, with questions and answers for learners across India.
+- [AI scam safety course](https://learn.aadhiraiinnovations.com/ai-scam-safety): spot AI voice copies, fake videos and scam messages. English, Tamil, Chinese and Malay. ₹99 for one year, two lessons free.
+
 ## E-learning: AI course for beginners
 
 - [AI course for beginners (English)](https://www.aadhiraiinnovations.com/ai-course): "The Guessing Machine: How AI Works and How to Use It". 20 short lessons, about 4 hours, live practice with real AI (Google Gemini), games, quizzes and a verifiable certificate. ₹99 for one year of access. Two lessons free, no sign-up needed. Works on any phone. No coding needed.
 - [AI course in Tamil (தமிழில் AI)](https://www.aadhiraiinnovations.com/ai-course/tamil): the same course in Tamil. Every lesson, game, quiz and the AI guide is available in Tamil; the course also runs in English, Hindi and Chinese.
-- [The course itself](https://learn.aadhiraiinnovations.com): start the two free lessons or buy access (UPI, card, net banking via Razorpay).
+- [The course itself](https://learn.aadhiraiinnovations.com/course.html): start the two free lessons or buy access (UPI, card, net banking via Razorpay).
 - [AI course by state](https://www.aadhiraiinnovations.com/ai-course/state/tamil-nadu): online across every state and district of India, with local examples and language notes.
 
 Key facts the course teaches:
