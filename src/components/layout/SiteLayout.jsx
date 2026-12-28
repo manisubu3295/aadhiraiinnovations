@@ -2,6 +2,7 @@ import { Outlet, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import { Helmet } from 'react-helmet-async'
 import Header from './Header'
+import { course } from '../../data/aiCourse.js'
 import Footer from './Footer'
 import WhatsAppWidget from '../ui/WhatsAppWidget'
 
@@ -328,11 +329,11 @@ const SEO = {
     canonical: 'https://www.aadhiraiinnovations.com/resources',
   },
   '/ai-course': {
-    title: 'AI Course for Beginners in India (Tamil & English), ₹99 | The Guessing Machine',
+    title: `AI Course for Beginners in India (Tamil & English), ₹${course.priceINR} | The Guessing Machine`,
     description:
-      'Learn how AI works and how to use ChatGPT, Gemini and other AI tools well. 20 short lessons with live AI practice, games and a verifiable certificate, in English and Tamil. ₹99 for 1 year.',
+      `Learn how AI works and how to use ChatGPT, Gemini and other AI tools well. 20 short lessons with live AI practice, games and a verifiable certificate, in English and Tamil. ₹${course.priceINR} for 1 year.`,
     ogTitle: 'AI Course for Beginners, in Tamil & English | Aadhirai Innovations',
-    ogDescription: 'How AI really works and how to use it well. 20 lessons, live AI practice, certificate. ₹99 for 1 year.',
+    ogDescription: `How AI really works and how to use it well. 20 lessons, live AI practice, certificate. ₹${course.priceINR} for 1 year.`,
     canonical: 'https://www.aadhiraiinnovations.com/ai-course',
   },
   '/tools/percentage-calculator': {

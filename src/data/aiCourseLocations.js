@@ -74,8 +74,8 @@ export function buildAiStatePage(s) {
     place: s.state,
     state: s.state,
     path: `/ai-course/state/${s.stateSlug}`,
-    title: `AI Course Online in ${s.state} for Beginners${c.own ? `, in ${c.own} & English` : ''}, ₹99 | Aadhirai Innovations`,
-    description: `Learn AI online in ${s.state}: how ChatGPT and Gemini work, how to write good prompts and check AI answers. ${course.lessons} lessons, live AI practice, certificate. ₹99 for 1 year. Two lessons free.`,
+    title: `AI Course Online in ${s.state} for Beginners${c.own ? `, in ${c.own} & English` : ''}, ₹${course.priceINR} | Aadhirai Innovations`,
+    description: `Learn AI online in ${s.state}: how ChatGPT and Gemini work, how to write good prompts and check AI answers. ${course.lessons} lessons, live AI practice, certificate. ₹${course.priceINR} for 1 year. Two lessons free.`,
     h1: `Learn AI online in ${s.state}`,
   }
 }
@@ -88,8 +88,8 @@ export function buildAiDistrictPage(d) {
     state: d.state,
     stateSlug: d.stateSlug,
     path: `/ai-course/${d.slug}`,
-    title: `AI Course in ${d.district}, ${d.state}: Learn AI Online for ₹99`,
-    description: `Online AI course for beginners in ${d.district}, ${d.state}. Learn how AI works, write better prompts and use ChatGPT and Gemini for study, work and business. ${c.own ? `${c.own} and English. ` : ''}Certificate included. ₹99 for 1 year.`,
+    title: `AI Course in ${d.district}, ${d.state}: Learn AI Online for ₹${course.priceINR}`,
+    description: `Online AI course for beginners in ${d.district}, ${d.state}. Learn how AI works, write better prompts and use ChatGPT and Gemini for study, work and business. ${c.own ? `${c.own} and English. ` : ''}Certificate included. ₹${course.priceINR} for 1 year.`,
     h1: `Learn AI online in ${d.district}`,
   }
 }

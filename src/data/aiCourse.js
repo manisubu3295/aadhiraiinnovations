@@ -9,11 +9,23 @@ export const COURSE_URL = 'https://learn.aadhiraiinnovations.com'
 export const SITE = 'https://www.aadhiraiinnovations.com'
 export const COURSE_PATH = '/ai-course'
 
+// Regular price ₹499; Christmas and New Year offer ₹99 until OFFER_ENDS, the same date as the course server
+// (OFFER_ENDS in "AI Paid Course"). The pages switch by themselves; rebuild after that date so the
+// pre-rendered copies that crawlers read switch too.
+const LIST_PRICE = 499
+const OFFER_PRICE = 99
+export const OFFER_ENDS = '2027-01-07T23:59:59+05:30'
+export const offerOn = Date.now() <= Date.parse(OFFER_ENDS)
+const PRICE = offerOn ? OFFER_PRICE : LIST_PRICE
+export const offerNote = offerOn ? `Christmas and New Year offer: ₹${OFFER_PRICE} instead of ₹${LIST_PRICE}, for a limited time, until 7 January 2027.` : ''
+export const offerNoteTa = offerOn ? `கிறிஸ்துமஸ், புத்தாண்டு சலுகை: ₹${LIST_PRICE}-க்குப் பதில் ₹${OFFER_PRICE}. 7 ஜனவரி 2027 வரை மட்டும்.` : ''
+
 export const course = {
   name: 'The Guessing Machine: How AI Works and How to Use It',
   shortName: 'The Guessing Machine',
   provider: 'Aadhirai Innovations',
-  priceINR: 99,
+  priceINR: PRICE,
+  listPriceINR: LIST_PRICE,
   accessMonths: 12,
   lessons: 20,
   hours: 4,
@@ -21,7 +33,8 @@ export const course = {
   trialUrl: `${COURSE_URL}/course.html`,
   buyUrl: `${COURSE_URL}/ai-course#pricing`,
   oneLine:
-    'An online AI course for beginners in English, Tamil, Hindi and Chinese: how AI really works and how to use ChatGPT, Gemini and other AI tools well, with live practice, games and a verifiable certificate. ₹99 for one year.',
+    'An online AI course for beginners in English, Tamil, Hindi and Chinese: how AI really works and how to use ChatGPT, Gemini and other AI tools well, with live practice, games and a verifiable certificate. ' +
+    `₹${PRICE} for one year. ${offerNote}`.trim(),
 }
 
 // The idea the whole course is built on, said plainly (answer-first, for search and AI answers).
@@ -74,10 +87,10 @@ export const audiences = [
 ]
 
 export const faqs = [
-  { q: 'What is the best AI course for beginners in India?', a: 'Look for a course that explains how AI works in simple words, lets you practise with real AI, and teaches you to check AI answers. The Guessing Machine by Aadhirai Innovations does all three, in English, Tamil, Hindi and Chinese, for ₹99 for one year, and you can try two lessons free.' },
+  { q: 'What is the best AI course for beginners in India?', a: 'Look for a course that explains how AI works in simple words, lets you practise with real AI, and teaches you to check AI answers. The Guessing Machine by Aadhirai Innovations does all three, in English, Tamil, Hindi and Chinese, for ₹' + PRICE + ' for one year, and you can try two lessons free.' },
   { q: 'Is there an AI course in Tamil?', a: 'Yes. The whole course, including lessons, games, quizzes and the AI guide, is available in Tamil and in English. You choose the language when you start and can switch any time.' },
   { q: 'Do I need a laptop, coding or a ChatGPT account?', a: 'No. A phone is enough, no coding is needed, and you practise with real AI inside the course. What you learn works in ChatGPT, Gemini, Copilot and other AI apps.' },
-  { q: 'How much does the course cost?', a: '₹99 for one year of full access to all 20 lessons, live AI practice, 50 ready-to-use prompts and the certificate. Two lessons are free to try without signing up. Nothing renews automatically.' },
+  { q: 'How much does the course cost?', a: `₹${PRICE} for one year of full access to all 20 lessons, live AI practice, 50 ready-to-use prompts and the certificate. ${offerNote} Two lessons are free to try without signing up. Nothing renews automatically.`.replace('  ', ' ') },
   { q: 'Do I get a certificate?', a: 'Yes. After you finish every lesson and a short final project (your own prompt for real work), you get a certificate of completion from Aadhirai Innovations with your name, a unique number and a QR code. Anyone can verify it online, and you can add it to LinkedIn or share it on WhatsApp and Instagram.' },
   { q: 'How does AI like ChatGPT actually work?', a: 'It predicts the next word, one piece at a time, based on patterns from a huge amount of text it was trained on. It does not look up facts or think like a person, which is why it can be confidently wrong. Lesson 1 of the course shows this with a game.' },
   { q: 'What is a good prompt?', a: 'A good prompt has three parts: Role (who the AI should be), Task (exactly what you need, with the details only you know) and Limits (what it must not do, such as "if you are not sure, say so; do not guess"). The course teaches this as Role, Task, Limits.' },
@@ -132,7 +145,7 @@ export const audiencesTa = [
 export const faqsTa = [
   { q: 'தமிழில் AI பாடநெறி இருக்கிறதா?', a: 'ஆம். பாடங்கள், விளையாட்டுகள், வினாடி வினா, AI வழிகாட்டி எல்லாமே தமிழிலும் ஆங்கிலத்திலும் உள்ளன. தொடங்கும்போது மொழியைத் தேர்ந்தெடுக்கலாம், எப்போது வேண்டுமானாலும் மாற்றலாம்.' },
   { q: 'லேப்டாப், கோடிங் அல்லது ChatGPT கணக்கு தேவையா?', a: 'இல்லை. போன் போதும், கோடிங் தேவையில்லை. பாடத்துக்குள்ளேயே உண்மையான AI-யுடன் பயிற்சி செய்கிறீர்கள். கற்றது ChatGPT, Gemini போன்ற எல்லா AI செயலிகளிலும் வேலை செய்யும்.' },
-  { q: 'கட்டணம் எவ்வளவு?', a: 'ஒரு வருட முழு அணுகலுக்கு ₹99: 20 பாடங்கள், நேரடி AI பயிற்சி, 50 தயார் ப்ராம்ப்ட்கள், சான்றிதழ். இரண்டு பாடங்கள் பதிவு இல்லாமல் இலவசம். தானாகப் புதுப்பிக்காது.' },
+  { q: 'கட்டணம் எவ்வளவு?', a: `ஒரு வருட முழு அணுகலுக்கு ₹${PRICE}: 20 பாடங்கள், நேரடி AI பயிற்சி, 50 தயார் ப்ராம்ப்ட்கள், சான்றிதழ். இரண்டு பாடங்கள் பதிவு இல்லாமல் இலவசம். தானாகப் புதுப்பிக்காது. ${offerNoteTa}`.trim() },
   { q: 'சான்றிதழ் கிடைக்குமா?', a: 'ஆம். எல்லாப் பாடங்களையும் ஒரு சிறு இறுதித் திட்டத்தையும் (உங்கள் வேலைக்கான உங்கள் சொந்த ப்ராம்ப்ட்) முடித்ததும் உங்கள் பெயர், தனி எண், QR குறியீடு கொண்ட Aadhirai Innovations சான்றிதழ் கிடைக்கும். யாரும் ஆன்லைனில் சரிபார்க்கலாம்; LinkedIn, WhatsApp, Instagram-ல் பகிரலாம்.' },
   { q: 'ChatGPT உண்மையில் எப்படி வேலை செய்கிறது?', a: 'பெரிய அளவு உரையில் கற்ற வடிவங்களை வைத்து, அடுத்த வார்த்தையை ஒவ்வொன்றாக யூகிக்கிறது. மனிதரைப் போல யோசிப்பதோ உண்மைகளைத் தேடுவதோ இல்லை; அதனால்தான் நம்பிக்கையுடன் தவறாகப் பேசலாம்.' },
   { q: 'இந்தியாவின் எந்த இடத்திலிருந்தும் படிக்கலாமா?', a: 'ஆம். பாடநெறி முழுவதும் ஆன்லைன். இணையம் உள்ள எந்த போனிலும், எந்த மாநிலம், மாவட்டத்திலிருந்தும் உங்கள் வேகத்தில் படிக்கலாம்.' },
@@ -171,7 +184,7 @@ export function courseSchema(url = `${SITE}${COURSE_PATH}`, { area, lang = 'en' 
       teaches: ['How AI chatbots work', 'Prompt writing (Role, Task, Limits)', 'Checking AI answers', 'Using AI for study, work and business', 'AI agents and automation without code'],
       provider: { '@type': 'Organization', name: course.provider, sameAs: SITE },
       offers: {
-        '@type': 'Offer', price: String(course.priceINR), priceCurrency: 'INR', category: 'Paid',
+        '@type': 'Offer', price: String(course.priceINR), priceCurrency: 'INR', category: 'Paid', ...(offerOn ? { priceValidUntil: OFFER_ENDS.slice(0, 10) } : {}),
         availability: 'https://schema.org/InStock', url: course.buyUrl,
         ...(area ? { areaServed: area } : { areaServed: { '@type': 'Country', name: 'India' } }),
       },

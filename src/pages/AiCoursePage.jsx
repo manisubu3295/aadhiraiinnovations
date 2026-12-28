@@ -2,18 +2,18 @@ import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { ArrowRight, PlayCircle, CheckCircle2, Languages, Award, Smartphone, MapPin } from 'lucide-react'
 import Container from '../components/ui/Container'
-import { course, keyFacts, modules, steps, audiences, faqs, keyFactsTa, modulesTa, stepsTa, audiencesTa, faqsTa, courseSchema, breadcrumbSchema, SITE, COURSE_PATH } from '../data/aiCourse.js'
+import { course, keyFacts, modules, steps, audiences, faqs, keyFactsTa, modulesTa, stepsTa, audiencesTa, faqsTa, offerOn, offerNote, offerNoteTa, courseSchema, breadcrumbSchema, SITE, COURSE_PATH } from '../data/aiCourse.js'
 import { aiStates } from '../data/aiCourseLocations.js'
 import { useDropServerHead } from '../hooks/useDropServerHead.js'
 
 // Tamil version of the page copy. Course facts (lessons, price) come from aiCourse.js either way.
 const TA = {
-  title: 'தமிழில் AI கற்றுக்கொள்ளுங்கள்: ஆரம்பநிலையாளர்களுக்கான AI பாடநெறி, ₹99 | Aadhirai Innovations',
-  description: 'AI எப்படி வேலை செய்கிறது, ChatGPT, Gemini-ஐ எப்படிச் சரியாகப் பயன்படுத்துவது என்று தமிழில் கற்றுக்கொள்ளுங்கள். 20 சிறு பாடங்கள், நேரடி AI பயிற்சி, சான்றிதழ். 1 வருடத்துக்கு ₹99.',
+  title: `தமிழில் AI கற்றுக்கொள்ளுங்கள்: ஆரம்பநிலையாளர்களுக்கான AI பாடநெறி, ₹${course.priceINR} | Aadhirai Innovations`,
+  description: `AI எப்படி வேலை செய்கிறது, ChatGPT, Gemini-ஐ எப்படிச் சரியாகப் பயன்படுத்துவது என்று தமிழில் கற்றுக்கொள்ளுங்கள். 20 சிறு பாடங்கள், நேரடி AI பயிற்சி, சான்றிதழ். 1 வருடத்துக்கு ₹${course.priceINR}.`,
   eyebrow: 'ஆன்லைன் AI பாடநெறி · தமிழ் & ஆங்கிலம்',
   h1: 'AI எப்படி வேலை செய்கிறது? தமிழில், எளிய வார்த்தைகளில் கற்றுக்கொள்ளுங்கள்.',
   lead: 'ChatGPT, Gemini போன்ற AI உண்மையில் சிந்திப்பதில்லை; அடுத்த வார்த்தையை ஊகிக்கிறது. இதைப் புரிந்தால் AI-யை நம்பிக்கையுடன், பாதுகாப்பாகப் பயன்படுத்தலாம். கோடிங் தேவையில்லை, போன் போதும்.',
-  try: 'இரண்டு பாடங்கள் இலவசம்', buy: '₹99-க்கு முழு பாடநெறி', facts: ['20 பாடங்கள்', 'சுமார் 4 மணி நேரம்', 'தமிழ் & ஆங்கிலம்', 'சரிபார்க்கக்கூடிய சான்றிதழ்'],
+  try: 'இரண்டு பாடங்கள் இலவசம்', buy: `₹${course.priceINR}-க்கு முழு பாடநெறி`, facts: ['20 பாடங்கள்', 'சுமார் 4 மணி நேரம்', 'தமிழ் & ஆங்கிலம்', 'சரிபார்க்கக்கூடிய சான்றிதழ்'],
   rule: 'ஒவ்வொரு ப்ராம்ப்டுக்கும் மூன்று பகுதிகள்: பங்கு (Role), வேலை (Task), வரம்பு (Limits).',
   lessonsH: '20 பாடங்களில் என்ன கற்பீர்கள்', enLink: 'Read this page in English',
   understandH: 'நீங்கள் புரிந்துகொள்வது', ruleLabel: 'நல்ல ப்ராம்ப்டின் விதி',
@@ -23,7 +23,7 @@ const TA = {
     ['போனுக்காக உருவாக்கப்பட்டது', 'எந்த போனிலும், ஒரு நேரத்தில் 15 நிமிடம். உங்கள் முன்னேற்றம் உங்கள் மின்னஞ்சலில் சேமிக்கப்படும்.'],
     ['பகிரக்கூடிய சான்றிதழ்', 'யாரும் ஸ்கேன் செய்து சரிபார்க்கக்கூடிய QR குறியீடுடன் சான்றிதழ். ஒரே தட்டில் LinkedIn-ல் சேர்க்கலாம்.']],
   whoH: 'யாருக்கானது', whoSub: 'போன் பயன்படுத்தும், AI குழப்பாமல் உதவ வேண்டும் என்று நினைக்கும் எல்லோருக்கும். கோடிங் இல்லை; எந்தத் தொழில்நுட்ப வார்த்தையும் எளிய விளக்கத்துடன்.',
-  priceH: 'ஒரு வருடத்துக்கு ₹99', priceSub: 'எல்லா 20 பாடங்கள், தினமும் நேரடி AI பயிற்சி, 50 தயார் ப்ராம்ப்ட்கள், AI வழிகாட்டி, உங்கள் சான்றிதழ். Razorpay மூலம் UPI, கார்டு அல்லது நெட் பேங்கிங்கில் செலுத்துங்கள். தானாகப் புதுப்பிக்காது.',
+  priceH: `ஒரு வருடத்துக்கு ₹${course.priceINR}`, priceSub: 'எல்லா 20 பாடங்கள், தினமும் நேரடி AI பயிற்சி, 50 தயார் ப்ராம்ப்ட்கள், AI வழிகாட்டி, உங்கள் சான்றிதழ். Razorpay மூலம் UPI, கார்டு அல்லது நெட் பேங்கிங்கில் செலுத்துங்கள். தானாகப் புதுப்பிக்காது.',
   getIt: 'பாடநெறியைப் பெறுங்கள்', tryFree: 'இரண்டு பாடங்கள் இலவசம்', faqH: 'மக்கள் கேட்கும் கேள்விகள்',
   indiaH: 'இந்தியாவின் எந்த இடத்திலிருந்தும் கற்கலாம்', indiaSub: 'பாடநெறி முழுவதும் ஆன்லைன். உங்கள் மாநிலத்தைத் தேர்ந்தெடுத்து உள்ளூர் உதாரணங்களைப் பாருங்கள்.',
 }
@@ -46,8 +46,8 @@ function AiCoursePage({ lang = 'en' }) {
   const L = ta ? TA : EN
   const D = ta ? { keyFacts: keyFactsTa, modules: modulesTa, steps: stepsTa, audiences: audiencesTa, faqs: faqsTa } : { keyFacts, modules, steps, audiences, faqs }
   const url = `${SITE}${COURSE_PATH}${ta ? '/tamil' : ''}`
-  const title = ta ? TA.title : 'AI Course for Beginners in India (English, Tamil, Hindi, Chinese), ₹99 | The Guessing Machine'
-  const description = ta ? TA.description : `Learn how AI works and how to use ChatGPT, Gemini and other AI tools well. ${course.lessons} short lessons with live AI practice, games and a verifiable certificate, in English, Tamil, Hindi and Chinese. ₹99 for 1 year. Two lessons free.`
+  const title = ta ? TA.title : `AI Course for Beginners in India (English, Tamil, Hindi, Chinese), ₹${course.priceINR} | The Guessing Machine`
+  const description = ta ? TA.description : `Learn how AI works and how to use ChatGPT, Gemini and other AI tools well. ${course.lessons} short lessons with live AI practice, games and a verifiable certificate, in English, Tamil, Hindi and Chinese. ₹${course.priceINR} for 1 year. Two lessons free.`
   const tnStates = aiStates.filter((s) => ['tamil-nadu', 'puducherry', 'karnataka', 'kerala', 'andhra-pradesh', 'telangana', 'maharashtra', 'delhi'].includes(s.stateSlug))
 
   return (
@@ -88,6 +88,7 @@ function AiCoursePage({ lang = 'en' }) {
               {ta ? TA.buy : `Get the full course for ₹${course.priceINR}`} <ArrowRight className="h-4 w-4" />
             </a>
           </div>
+          {offerOn && <p className="mt-4 text-sm font-semibold text-[#8E2F2A]">{ta ? offerNoteTa : offerNote}</p>}
           <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-600">
             {(ta ? TA.facts : [`${course.lessons} lessons`, `About ${course.hours} hours`, '4 languages', 'Verifiable certificate']).map((f) => (
               <li key={f} className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-[#1E5753]" />{f}</li>
@@ -180,6 +181,7 @@ function AiCoursePage({ lang = 'en' }) {
           <div className="mx-auto max-w-2xl rounded-2xl border-2 border-[#C9A45C] p-8 text-center md:p-10">
             <h2 className="text-2xl font-semibold text-[#0B1F3A] md:text-3xl">{L.priceH}</h2>
             <p className="mt-3 text-slate-600">{L.priceSub}</p>
+            {offerOn && <p className="mt-4 font-semibold text-[#8E2F2A]"><s className="mr-2 font-normal text-slate-500">₹{course.listPriceINR}</s>{ta ? offerNoteTa : offerNote}</p>}
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <a href={course.buyUrl} className="inline-flex items-center gap-2 rounded-lg bg-[#0B1F3A] px-7 py-4 font-semibold text-white hover:bg-[#173762]">{L.getIt} <ArrowRight className="h-4 w-4" /></a>
               <a href={course.trialUrl} className="inline-flex items-center gap-2 rounded-lg border-2 border-slate-300 px-7 py-4 font-semibold text-[#0B1F3A] hover:border-[#0B1F3A]">{L.tryFree}</a>

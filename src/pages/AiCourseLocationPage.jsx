@@ -2,7 +2,7 @@ import { useParams, Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { ArrowRight, PlayCircle, MapPin, CheckCircle2, MessageSquareText } from 'lucide-react'
 import Container from '../components/ui/Container'
-import { course, modules, courseSchema, breadcrumbSchema, SITE, COURSE_PATH } from '../data/aiCourse.js'
+import { course, modules, offerNote, courseSchema, breadcrumbSchema, SITE, COURSE_PATH } from '../data/aiCourse.js'
 import { aiStateBySlug, aiDistrictBySlug, buildAiStatePage, buildAiDistrictPage } from '../data/aiCourseLocations.js'
 import { useNoIndex } from '../hooks/useNoIndex.js'
 import { useDropServerHead } from '../hooks/useDropServerHead.js'
@@ -85,6 +85,7 @@ function LocationBody({ data, crumbs, links, linksTitle }) {
               <p className="mt-3 text-[15px] leading-[1.75] text-slate-600">{data.langNote}</p>
               <h2 className="mt-10 text-2xl font-semibold text-[#0B1F3A]">₹{course.priceINR} for one year</h2>
               <p className="mt-3 text-[15px] leading-[1.75] text-slate-600">All {course.lessons} lessons, live AI practice, 50 ready prompts and a certificate you can verify online and add to LinkedIn. Pay by UPI, card or net banking. Learn on your phone from anywhere in {data.place}.</p>
+              {offerNote && <p className="mt-3 text-[15px] font-semibold text-[#8E2F2A]">{offerNote}</p>}
             </div>
             <div>
               <h2 className="text-2xl font-semibold text-[#0B1F3A]">What you learn</h2>

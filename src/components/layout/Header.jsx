@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { Menu, X, ChevronDown, Download } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
 import Container from '../ui/Container'
+import { course } from '../../data/aiCourse.js'
 
 /* ─── Navigation structure ───────────────────────────────────────────── */
 const NAV = [
@@ -50,8 +51,8 @@ const NAV = [
       {
         items: [
           { label: 'All courses', desc: 'Our e-learning home · two lessons free in every course', href: 'https://learn.aadhiraiinnovations.com/', isAnchor: true },
-          { label: 'AI scam safety course', desc: 'Spot fake voices, videos and messages · ₹99', href: 'https://learn.aadhiraiinnovations.com/ai-scam-safety', isAnchor: true },
-          { label: 'AI course for beginners', desc: 'How AI works and how to use it well · ₹99 for 1 year', href: '/ai-course' },
+          { label: 'AI scam safety course', desc: `Spot fake voices, videos and messages · ₹${course.priceINR}`, href: 'https://learn.aadhiraiinnovations.com/ai-scam-safety', isAnchor: true },
+          { label: 'AI course for beginners', desc: `How AI works and how to use it well · ₹${course.priceINR} for 1 year`, href: '/ai-course' },
           { label: 'AI course in Tamil', desc: 'தமிழில் AI கற்றுக்கொள்ளுங்கள்', href: '/ai-course/tamil' },
         ],
       },

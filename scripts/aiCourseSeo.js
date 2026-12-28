@@ -5,7 +5,7 @@
 // and JSON-LD into <head>, and readable course content into #root. React's createRoot replaces
 // #root on load, and the injected head tags carry data-ssr; the page removes them once React has added its own,
 // so people see exactly the same page as before.
-import { course, keyFacts, modules, faqs, keyFactsTa, modulesTa, faqsTa, courseSchema, breadcrumbSchema, SITE, COURSE_PATH } from '../src/data/aiCourse.js'
+import { course, offerNote, keyFacts, modules, faqs, keyFactsTa, modulesTa, faqsTa, courseSchema, breadcrumbSchema, SITE, COURSE_PATH } from '../src/data/aiCourse.js'
 import { aiStates, aiStateBySlug, aiDistrictBySlug, buildAiStatePage, buildAiDistrictPage } from '../src/data/aiCourseLocations.js'
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
@@ -34,14 +34,14 @@ const hreflang = [['en-IN', `${SITE}${COURSE_PATH}`], ['ta-IN', `${SITE}${COURSE
 function mainPage(ta) {
   const url = `${SITE}${COURSE_PATH}${ta ? '/tamil' : ''}`
   const F = ta ? keyFactsTa : keyFacts, M = ta ? modulesTa : modules, Q = ta ? faqsTa : faqs
-  const title = ta ? 'தமிழில் AI கற்றுக்கொள்ளுங்கள்: ஆரம்பநிலையாளர்களுக்கான AI பாடநெறி, ₹99 | Aadhirai Innovations'
-    : 'AI Course for Beginners in India (English, Tamil, Hindi, Chinese), ₹99 | The Guessing Machine'
-  const description = ta ? 'AI எப்படி வேலை செய்கிறது, ChatGPT, Gemini-ஐ எப்படிச் சரியாகப் பயன்படுத்துவது என்று தமிழில் கற்றுக்கொள்ளுங்கள். 20 சிறு பாடங்கள், நேரடி AI பயிற்சி, சான்றிதழ். 1 வருடத்துக்கு ₹99.'
-    : `Learn how AI works and how to use ChatGPT, Gemini and other AI tools well. ${course.lessons} short lessons with live AI practice, games and a verifiable certificate, in English, Tamil, Hindi and Chinese. ₹99 for 1 year. Two lessons free.`
+  const title = ta ? `தமிழில் AI கற்றுக்கொள்ளுங்கள்: ஆரம்பநிலையாளர்களுக்கான AI பாடநெறி, ₹${course.priceINR} | Aadhirai Innovations`
+    : `AI Course for Beginners in India (English, Tamil, Hindi, Chinese), ₹${course.priceINR} | The Guessing Machine`
+  const description = ta ? `AI எப்படி வேலை செய்கிறது, ChatGPT, Gemini-ஐ எப்படிச் சரியாகப் பயன்படுத்துவது என்று தமிழில் கற்றுக்கொள்ளுங்கள். 20 சிறு பாடங்கள், நேரடி AI பயிற்சி, சான்றிதழ். 1 வருடத்துக்கு ₹${course.priceINR}.`
+    : `Learn how AI works and how to use ChatGPT, Gemini and other AI tools well. ${course.lessons} short lessons with live AI practice, games and a verifiable certificate, in English, Tamil, Hindi and Chinese. ₹${course.priceINR} for 1 year. Two lessons free.`
   const body = `<article>
 <h1>${esc(ta ? 'AI எப்படி வேலை செய்கிறது? தமிழில், எளிய வார்த்தைகளில் கற்றுக்கொள்ளுங்கள்.' : 'Understand how AI really works. Then use it well.')}</h1>
 <p>${esc(course.oneLine)}</p>
-<p><a href="${course.trialUrl}">${ta ? 'இரண்டு பாடங்கள் இலவசம்' : 'Try two lessons free'}</a> · <a href="${course.buyUrl}">${ta ? '₹99-க்கு முழு பாடநெறி' : `Get the full course for ₹${course.priceINR}`}</a></p>
+<p><a href="${course.trialUrl}">${ta ? 'இரண்டு பாடங்கள் இலவசம்' : 'Try two lessons free'}</a> · <a href="${course.buyUrl}">${ta ? `₹${course.priceINR}-க்கு முழு பாடநெறி` : `Get the full course for ₹${course.priceINR}`}</a></p>
 <h2>${ta ? 'நீங்கள் புரிந்துகொள்வது' : 'What you will understand'}</h2>${li(F.map(esc))}
 <h2>${ta ? '20 பாடங்களில் என்ன கற்பீர்கள்' : `What you learn in ${course.lessons} lessons`}</h2>
 <ol>${M.map((m) => `<li><strong>${esc(m.title)}</strong>: ${esc(m.sum)}</li>`).join('')}</ol>
@@ -70,7 +70,7 @@ function placePage(data, crumbs, links, linksTitle) {
 <h2>How people in ${esc(data.place)} can use AI, the right way</h2>
 ${li(data.uses.map((u) => `<strong>${esc(u.who)}</strong>: “${esc(u.task)}”`))}
 <h2>Your language</h2><p>${esc(data.langNote)}</p>
-<h2>₹${course.priceINR} for one year</h2><p>All ${course.lessons} lessons, live AI practice, 50 ready prompts and a certificate you can verify online.</p>
+<h2>₹${course.priceINR} for one year</h2><p>All ${course.lessons} lessons, live AI practice, 50 ready prompts and a certificate you can verify online. ${offerNote}</p>
 <h2>What you learn</h2>${li(modules.slice(0, 8).map((m) => `<strong>${esc(m.title)}</strong>: ${esc(m.sum)}`))}
 <h2>${esc(linksTitle)}</h2>${li(links.map((l) => `<a href="${l.to}">${esc(l.label)}</a>`))}
 </article>`
