@@ -2,7 +2,7 @@ import { Outlet, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import { Helmet } from 'react-helmet-async'
 import Header from './Header'
-import { course } from '../../data/aiCourse.js'
+import { course, offerOn, COURSE_URL } from '../../data/aiCourse.js'
 import Footer from './Footer'
 import WhatsAppWidget from '../ui/WhatsAppWidget'
 
@@ -1328,6 +1328,14 @@ function SiteLayout() {
         </Helmet>
       )}
 
+      {/* Christmas and New Year offer on the courses; goes away by itself after OFFER_ENDS. */}
+      {offerOn && (
+        <a href={`${COURSE_URL}/`} className="flex w-full flex-wrap items-center justify-center gap-x-4 gap-y-0.5 bg-[#8E2F2A] px-4 py-2 text-center text-sm font-semibold text-white">
+          <span>Christmas and New Year offer on our courses</span>
+          <span><s className="mr-1.5 opacity-75">₹{course.listPriceINR}</s><b className="text-base text-[#FFE3A3]">₹{course.priceINR}</b></span>
+          <span>Limited time: ends 7 January</span>
+        </a>
+      )}
       <Header />
       <main>
         <Outlet />
