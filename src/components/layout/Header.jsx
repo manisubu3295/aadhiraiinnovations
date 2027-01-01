@@ -21,7 +21,7 @@ const NAV = [
           { label: 'HR & Inventory', desc: 'HRM software with payroll, attendance & inventory — built for growing Indian businesses', href: '/products/hr-inventory' },
           { label: 'Transport & Logistics', desc: 'Quotation-to-invoice, live GPS driver tracking, and fleet management', href: '/products/transport-logistics' },
           { label: 'Purchase Register', desc: 'Construction site purchasing — bill photo to PO, indent & workbook. Web and Android app', href: '/products/purchase-register' },
-          { label: 'Moi Book', desc: 'Tamil moi register for functions — speak names and amounts. Android app, coming soon', href: '/products/moi-book' },
+          { label: 'Moi Book', desc: 'Tamil moi register for functions — speak names and amounts. Free Android app on Google Play', href: '/products/moi-book' },
         ],
       },
     ],

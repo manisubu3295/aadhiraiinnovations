@@ -253,12 +253,8 @@ const products = [
     icon:        BookHeart,
     color:       '#b45309',
     route:       '/products/moi-book',
-    ctaUrl:      'https://wa.me/918508716957?text=Hi%2C%20please%20tell%20me%20when%20Moi%20Book%20is%20on%20Google%20Play',
-    ctaLabel:    'Tell me when it launches',
-    app: {
-      label: 'Coming soon on Google Play',
-      note:  'மொய் புத்தகம் · Android app',
-    },
+    ctaUrl:      'https://play.google.com/store/apps/details?id=in.aadhirai.moibook',
+    ctaLabel:    'Get it on Google Play',
     tagline:     'Just speak. Record moi names, villages, amounts, and jewels at any function — on your phone, in Tamil.',
     description: 'Moi Book (மொய் புத்தகம்) replaces the notebook and pen at weddings, ear-piercing ceremonies, housewarmings, baby showers, and puberty functions. Tap the mic and say "Murugan one thousand and one" in Tamil — the name and amount are filled in, and the village is one tap away. Jewels and gifts are recorded in pavun or grams with a photo, moi and anbalippu are kept apart, and the final list comes out village by village as a PDF, WhatsApp message, or Excel file. The app keeps track of who gave how much and what you have returned, and reminds you of the functions you need to attend. It works without internet, and your records stay on your phone.',
     features: [

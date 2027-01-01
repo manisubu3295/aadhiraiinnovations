@@ -110,7 +110,7 @@ const customSoftware = [
     num: '07',
     title: 'Moi Book',
     tag: 'Tamil · Android app',
-    desc: 'Record moi at weddings and family functions by speaking in Tamil — final list by village, and what to return to whom. Coming soon on Google Play.',
+    desc: 'Record moi at weddings and family functions by speaking in Tamil — final list by village, and what to return to whom. Free on Google Play.',
     href: '/products/moi-book',
   },
 ]

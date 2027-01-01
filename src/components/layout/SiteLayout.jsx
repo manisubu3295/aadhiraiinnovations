@@ -163,7 +163,7 @@ const SEO = {
   '/products/moi-book': {
     title: 'Moi Book (மொய் புத்தகம்) — Tamil Moi Register App for Functions | Aadhirai Innovations',
     description:
-      'Record moi at weddings and family functions by speaking in Tamil — names, villages, amounts, and jewels. Final list by village as PDF, WhatsApp, or Excel; tracks what to return. Works offline. Coming soon on Google Play.',
+      'Record moi at weddings and family functions by speaking in Tamil — names, villages, amounts, and jewels. Final list by village as PDF, WhatsApp, or Excel; tracks what to return. Works offline. Free on Google Play.',
     ogTitle: 'Moi Book — Tamil Moi Register App | Aadhirai Innovations',
     ogDescription:
       'Just speak. Record moi names, villages, amounts, and jewels on your phone — no notebook needed.',
