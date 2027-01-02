@@ -130,6 +130,9 @@ const USE_CASES = {
   ],
 }
 
+// District names found in more than one state; their titles need the state.
+const SHARED_NAMES = new Set(['Bilaspur', 'Hamirpur', 'Pratapgarh'])
+
 export function buildDistrictPageData({ district, state, neighboringDistricts = [] }) {
   const neighbor = neighboringDistricts[0] || state
   const ctx = { district, state, neighbor }
@@ -141,7 +144,7 @@ export function buildDistrictPageData({ district, state, neighboringDistricts = 
     productSlug: 'pharmacy-billing-software',
     tagline: 'Pharmacy Billing Software',
     meta: {
-      title: pick(district, 'meta-title', META_TITLE_VARIANTS)(ctx),
+      title: pick(district, 'meta-title', META_TITLE_VARIANTS)(ctx) + (SHARED_NAMES.has(district) ? ` (${state})` : ''),
       description: pick(district, 'meta-desc', META_DESCRIPTION_VARIANTS)(ctx),
     },
     intro: {
@@ -171,7 +174,7 @@ export function buildStatePageData({ state, districtCount }) {
     productSlug: 'pharmacy-billing-software',
     tagline: 'Pharmacy Billing Software',
     meta: {
-      title: `Pharmacy Billing Software in ${state} | Medora+ by Aadhirai`,
+      title: `Pharmacy Billing Software in ${state}: All Districts | Medora+ by Aadhirai`,
       description: `GST-ready, offline-first pharmacy billing software for medical shops across ${state}. Covering ${districtCount} districts.`,
     },
     intro: {

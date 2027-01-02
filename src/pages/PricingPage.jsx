@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight, CheckCircle2 } from 'lucide-react'
 import Container from '../components/ui/Container'
 import PatternBackground from '../components/ui/PatternBackground'
 import FinalCtaSection from '../components/sections/FinalCtaSection'
+import PageFaq from '../components/sections/PageFaq'
 import { API_BASE } from '../lib/apiBase'
 
 // The 5 real, currently-promoted custom-scoped systems — same name/tagline/href already written
@@ -50,6 +51,31 @@ const OFFLINE_TERMS = [
   { key: 'THREE_MONTH', label: '3 mo', months: 3, priceField: 'threeMonthPrice' },
   { key: 'SIX_MONTH', label: '6 mo', months: 6, priceField: 'sixMonthPrice' },
   { key: 'ONE_YEAR', label: '12 mo', months: 12, priceField: 'oneYearPrice' },
+]
+
+// Written into the page's static HTML, so the figures are fixed here. Keep them in step with the
+// Medora Offline prices set in the admin panel.
+const PRICING_FAQS = [
+  {
+    q: 'How much does pharmacy billing software cost from Aadhirai Innovations?',
+    a: 'Medora+ costs ₹5,000 a month for a single pharmacy and up to ₹12,000 or more for chains. Medora Offline costs ₹2,000 for 3 months, ₹3,500 for 6 months or ₹6,000 for 1 year.',
+  },
+  {
+    q: 'Is there a free trial?',
+    a: 'Yes. Medora+ and Medora Offline both have a free 30-day trial.',
+  },
+  {
+    q: 'Is Medora Offline a monthly subscription?',
+    a: 'No. You pay once for a term of 3 months, 6 months or 1 year, with no monthly server cost. When the term ends you buy a new licence to keep using it, and your data is not deleted.',
+  },
+  {
+    q: 'Is Aadhirai Billing free?',
+    a: 'You can create a free account and start billing, with a separate database for your business.',
+  },
+  {
+    q: 'What do your other systems cost?',
+    a: 'ERP, HR and inventory, POS, transport, lab and clinic systems are priced around what each business needs. Send the estimate form on this page and we will reply with a scoped quotation.',
+  },
 ]
 
 function formatPrice(value) {
@@ -241,8 +267,8 @@ function EstimateForm() {
           <input type="email" name="email" value={formData.email} onChange={handleChange} required className={inputClass} />
         </label>
         <label className={labelClass}>
-          Phone (optional)
-          <input type="tel" name="phone" value={formData.phone} onChange={handleChange} className={inputClass} />
+          Phone / WhatsApp number
+          <input type="tel" required pattern="[+0-9 \-\(\)]{8,20}" title="10-digit mobile number, or with country code if outside India" name="phone" value={formData.phone} onChange={handleChange} className={inputClass} />
         </label>
       </div>
       <label className={`mt-4 block ${labelClass}`}>
@@ -427,6 +453,8 @@ export default function PricingPage() {
           </motion.div>
         </Container>
       </section>
+
+      <PageFaq title="Pricing questions" items={PRICING_FAQS} />
 
       <FinalCtaSection />
     </>

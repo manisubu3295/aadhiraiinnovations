@@ -72,13 +72,8 @@ function LocalSEOPage() {
               "addressCountry": "IN"
             },
             "image": "https://www.aadhiraiinnovations.com/media/billing.png",
-            "aggregateRating": {
-              "@type": "AggregateRating",
-              "ratingValue": "4.8",
-              "ratingCount": "250"
-            },
             "priceRange": "₹5,000 - ₹50,000",
-            "telephone": "+91-XXXXXXXXXX"
+            "telephone": "+91-8508716957"
           })}
         </script>
       </Helmet>

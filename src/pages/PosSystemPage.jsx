@@ -1,4 +1,5 @@
-import { useEffect } from 'react'
+import { Helmet } from 'react-helmet-async'
+import { useJsonLd } from '../hooks/useJsonLd.js'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import {
@@ -8,47 +9,40 @@ import {
 import Container from '../components/ui/Container'
 
 function usePageSchema() {
-  useEffect(() => {
-    const schema = {
-      '@context': 'https://schema.org',
-      '@type': 'SoftwareApplication',
-      name: 'POS System',
-      url: 'https://www.aadhiraiinnovations.com/products/pos-system',
-      applicationCategory: 'BusinessApplication',
-      operatingSystem: 'Windows, Web, Cloud',
-      description:
-        'Point of Sale (POS) system for retail and pharmacy stores. Fast billing, inventory tracking, customer management, and detailed sales analytics.',
-      offers: {
-        '@type': 'Offer',
-        seller: {
-          '@type': 'Organization',
-          name: 'Aadhirai Innovations',
-          url: 'https://www.aadhiraiinnovations.com',
-        },
-      },
-      featureList: [
-        'Fast barcode-based billing',
-        'Real-time inventory management',
-        'Customer and loyalty management',
-        'Sales analytics and reporting',
-        'Offline-first operation',
-        'Multi-branch support',
-        'Tax and compliance ready',
-        'Automated daily reconciliation',
-      ],
-      publisher: {
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'POS System',
+    url: 'https://www.aadhiraiinnovations.com/products/pos-system',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Windows, Web, Cloud',
+    description:
+      'Point of Sale (POS) system for retail and pharmacy stores. Fast billing, inventory tracking, customer management, and detailed sales analytics.',
+    offers: {
+      '@type': 'Offer',
+      seller: {
         '@type': 'Organization',
         name: 'Aadhirai Innovations',
+        url: 'https://www.aadhiraiinnovations.com',
       },
-    }
+    },
+    featureList: [
+      'Fast barcode-based billing',
+      'Real-time inventory management',
+      'Customer and loyalty management',
+      'Sales analytics and reporting',
+      'Offline-first operation',
+      'Multi-branch support',
+      'Tax and compliance ready',
+      'Automated daily reconciliation',
+    ],
+    publisher: {
+      '@type': 'Organization',
+      name: 'Aadhirai Innovations',
+    },
+  }
 
-    const script = document.createElement('script')
-    script.type = 'application/ld+json'
-    script.setAttribute('data-schema', 'pos-system-page')
-    script.text = JSON.stringify(schema)
-    document.head.appendChild(script)
-    return () => script.remove()
-  }, [])
+  useJsonLd(schema)
 }
 
 const features = [
@@ -92,6 +86,11 @@ export default function PosSystemPage() {
 
   return (
     <>
+      <Helmet>
+        <title>POS System | Aadhirai Innovations</title>
+        <meta name="description" content="Point-of-sale billing software from Aadhirai Innovations." />
+        <link rel="canonical" href="https://www.aadhiraiinnovations.com/products/pos-system" />
+      </Helmet>
       {/* ── Product hero ──────────────────────────────────────────────── */}
       <section className="relative overflow-hidden bg-[#060e1c] py-16 sm:py-20 lg:py-24">
         <div className="absolute inset-0 grid-texture pointer-events-none" />

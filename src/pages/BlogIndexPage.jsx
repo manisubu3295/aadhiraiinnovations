@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useJsonLd } from '../hooks/useJsonLd.js'
+import { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Calendar, Clock } from 'lucide-react'
@@ -12,25 +13,19 @@ const categories = ['All', ...new Set(posts.map((p) => p.category))]
 
 /* ─── Schema injection ────────────────────────────────────────────────── */
 function usePageSchema() {
-  useEffect(() => {
-    const schema = {
-      '@context': 'https://schema.org',
-      '@type': 'ItemList',
-      'name': 'Aadhirai Innovations Blog',
-      'itemListElement': posts.map((post, i) => ({
-        '@type': 'ListItem',
-        'position': i + 1,
-        'url': `https://www.aadhiraiinnovations.com/blog/${post.slug}`,
-        'name': post.title,
-      })),
-    }
-    const script = document.createElement('script')
-    script.type = 'application/ld+json'
-    script.setAttribute('data-schema', 'blog-itemlist')
-    script.text = JSON.stringify(schema)
-    document.head.appendChild(script)
-    return () => script.remove()
-  }, [])
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    'name': 'Aadhirai Innovations Blog',
+    'itemListElement': posts.map((post, i) => ({
+      '@type': 'ListItem',
+      'position': i + 1,
+      'url': `https://www.aadhiraiinnovations.com/blog/${post.slug}`,
+      'name': post.title,
+    })),
+  }
+
+  useJsonLd(schema)
 }
 
 export default function BlogIndexPage() {

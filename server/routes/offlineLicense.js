@@ -4,6 +4,7 @@ import Razorpay from 'razorpay'
 import rateLimit from 'express-rate-limit'
 import { prisma } from '../prismaClient.js'
 import { getSettings } from '../settings.js'
+import { sendToCrm } from '../crm.js'
 import { getTemplate, renderTemplate, htmlToText } from '../emailTemplates.js'
 import { sendMail } from '../mailer.js'
 import { sendWhatsApp, getStaffNotifyNumbers } from '../whatsapp.js'
@@ -82,6 +83,7 @@ router.post('/subscribe', subscribeLimiter, async (req, res) => {
       })
       return { lead, licenseRequest }
     })
+    sendToCrm(lead, { product: 'Medora Offline' })
 
     const settings = await getSettings()
     const templateVars = {
@@ -262,6 +264,7 @@ router.post('/trial-signup', subscribeLimiter, async (req, res) => {
         source: 'Medora Offline — Free Trial Download',
       },
     })
+    sendToCrm(lead, { product: 'Medora Offline' })
 
     const settings = await getSettings()
     const templateVars = {
@@ -338,6 +341,7 @@ router.post('/enterprise-inquiry', subscribeLimiter, async (req, res) => {
         notes: trimmedMessage || null,
       },
     })
+    sendToCrm(lead, { product: 'Medora Offline' })
 
     const settings = await getSettings()
     const templateVars = {
@@ -345,7 +349,7 @@ router.post('/enterprise-inquiry', subscribeLimiter, async (req, res) => {
       email: trimmedEmail,
       whatsapp: trimmedWhatsapp,
       businessName: trimmedBusinessName || '-',
-      message: trimmedMessage ? trimmedMessage.replace(/\n/g, '<br/>') : '-',
+      message: trimmedMessage ? trimmedMessage : '-',
     }
 
     if (settings.enquiryNotifyEmail || settings.ticketNotifyEmail) {

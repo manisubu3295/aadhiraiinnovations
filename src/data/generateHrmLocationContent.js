@@ -131,6 +131,9 @@ const USE_CASES = {
   ],
 }
 
+// District names found in more than one state; their titles need the state.
+const SHARED_NAMES = new Set(['Bilaspur', 'Hamirpur', 'Pratapgarh'])
+
 export function buildDistrictPageData({ district, state, neighboringDistricts = [] }) {
   const neighbor = neighboringDistricts[0] || state
   const ctx = { district, state, neighbor }
@@ -142,7 +145,7 @@ export function buildDistrictPageData({ district, state, neighboringDistricts = 
     productSlug: 'hrm-software',
     tagline: 'HRM Software',
     meta: {
-      title: pick(district, 'meta-title', META_TITLE_VARIANTS)(ctx),
+      title: pick(district, 'meta-title', META_TITLE_VARIANTS)(ctx) + (SHARED_NAMES.has(district) ? ` (${state})` : ''),
       description: pick(district, 'meta-desc', META_DESCRIPTION_VARIANTS)(ctx),
     },
     intro: {
@@ -172,7 +175,7 @@ export function buildStatePageData({ state, districtCount }) {
     productSlug: 'hrm-software',
     tagline: 'HRM Software',
     meta: {
-      title: `HRM Software in ${state} | HR & Inventory by Aadhirai`,
+      title: `HRM Software in ${state}: All Districts | HR & Inventory by Aadhirai`,
       description: `HR management software for growing businesses across ${state}. Employee records, payroll, attendance, and inventory. Covering ${districtCount} districts.`,
     },
     intro: {

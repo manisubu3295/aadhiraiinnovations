@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useJsonLd } from '../hooks/useJsonLd.js'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
@@ -10,47 +10,40 @@ import Container from '../components/ui/Container'
 
 /* ─── Schema ─────────────────────────────────────────────────────────── */
 function usePageSchema() {
-  useEffect(() => {
-    const schema = {
-      '@context': 'https://schema.org',
-      '@type': 'SoftwareApplication',
-      name: 'Workforce Manager',
-      url: 'https://www.aadhiraiinnovations.com/products/workforce-manager',
-      applicationCategory: 'BusinessApplication',
-      operatingSystem: 'Windows, Web, Cloud',
-      description:
-        'Workforce management system for attendance, leave, shift scheduling, and payroll data. Biometric integration, exception handling, and multi-location support.',
-      offers: {
-        '@type': 'Offer',
-        seller: {
-          '@type': 'Organization',
-          name: 'Aadhirai Innovations',
-          url: 'https://www.aadhiraiinnovations.com',
-        },
-      },
-      featureList: [
-        'Biometric integration with scanners',
-        'Leave request and approval workflow',
-        'Shift scheduling and planning',
-        'Payroll data export',
-        'Exception handling (late, early, absent)',
-        'Multi-location support',
-        'Role-based access control',
-        'Attendance reports and analytics',
-      ],
-      publisher: {
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Workforce Manager',
+    url: 'https://www.aadhiraiinnovations.com/products/workforce-manager',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Windows, Web, Cloud',
+    description:
+      'Workforce management system for attendance, leave, shift scheduling, and payroll data. Biometric integration, exception handling, and multi-location support.',
+    offers: {
+      '@type': 'Offer',
+      seller: {
         '@type': 'Organization',
         name: 'Aadhirai Innovations',
+        url: 'https://www.aadhiraiinnovations.com',
       },
-    }
+    },
+    featureList: [
+      'Biometric integration with scanners',
+      'Leave request and approval workflow',
+      'Shift scheduling and planning',
+      'Payroll data export',
+      'Exception handling (late, early, absent)',
+      'Multi-location support',
+      'Role-based access control',
+      'Attendance reports and analytics',
+    ],
+    publisher: {
+      '@type': 'Organization',
+      name: 'Aadhirai Innovations',
+    },
+  }
 
-    const script = document.createElement('script')
-    script.type = 'application/ld+json'
-    script.setAttribute('data-schema', 'workforce-manager-page')
-    script.text = JSON.stringify(schema)
-    document.head.appendChild(script)
-    return () => script.remove()
-  }, [])
+  useJsonLd(schema)
 }
 
 /* ─── Features ───────────────────────────────────────────────────────── */
@@ -102,6 +95,8 @@ export default function WorkforceManagerPage() {
           searches. Route stays live for existing links/bookmarks; just not sitemap-listed
           (see generate-sitemap.js) or promoted in nav. */}
       <Helmet>
+        <title>Workforce Manager | Aadhirai Innovations</title>
+        <meta name="description" content="Workforce management is part of Aadhirai HR & Inventory: employees, attendance, leave, shifts and payroll data." />
         <link rel="canonical" href="https://www.aadhiraiinnovations.com/products/hr-inventory" />
       </Helmet>
 

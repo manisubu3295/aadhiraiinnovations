@@ -4,6 +4,8 @@ import { motion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, MessageCircle, Download, Clock } from 'lucide-react'
 import Container from '../components/ui/Container'
 import products from '../data/products'
+import PageFaq from '../components/sections/PageFaq'
+import { Helmet } from 'react-helmet-async'
 import { useNoIndex } from '../hooks/useNoIndex.js'
 
 // Kept live for anyone with a direct link, but deliberately dropped from the sitemap
@@ -105,6 +107,14 @@ function ProductPage() {
 
   return (
     <article>
+      {/* The others have their title and description in SiteLayout. */}
+      {(DEINDEXED_SLUGS.has(slug) || slug === 'medora') && (
+        <Helmet>
+          <title>{`${product.name} | Aadhirai Innovations`}</title>
+          <meta name="description" content={product.tagline} />
+          <link rel="canonical" href={`https://www.aadhiraiinnovations.com${product.route}`} />
+        </Helmet>
+      )}
 
       {/* ── 1. Hero ─────────────────────────────────────────────────────── */}
       <section className="relative overflow-hidden bg-[#060e1c] py-24 md:py-28 lg:py-36">
@@ -352,6 +362,8 @@ function ProductPage() {
           </Container>
         </section>
       )}
+
+      {product.faq && <PageFaq key={slug} title={`Questions about ${product.name}`} items={product.faq} />}
 
       {/* ── 6. CTA ──────────────────────────────────────────────────────── */}
       <section className="bg-[#060e1c] py-20 md:py-24">

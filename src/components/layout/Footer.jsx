@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import GoogleRating from '../ui/GoogleRating'
 import Container from '../ui/Container'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Facebook, Linkedin, Instagram, Youtube } from 'lucide-react'
@@ -11,28 +11,6 @@ const SOCIAL_LINKS = [
 ]
 
 function Footer() {
-  useEffect(() => {
-    const schema = {
-      '@context': 'https://schema.org',
-      '@type': 'Organization',
-      'name': 'Aadhirai Innovations',
-      'url': 'https://aadhiraiinnovations.com',
-      'description': 'Senior backend architecture services for growth-stage software companies.',
-      'sameAs': SOCIAL_LINKS.map((s) => s.href),
-      'contactPoint': {
-        '@type': 'ContactPoint',
-        'contactType': 'Sales',
-        'email': 'info@aadhiraiinnovations.com',
-      },
-    }
-    const script = document.createElement('script')
-    script.type = 'application/ld+json'
-    script.setAttribute('data-schema', 'organization')
-    script.text = JSON.stringify(schema)
-    document.head.appendChild(script)
-    return () => script.remove()
-  }, [])
-
   return (
     <footer className="bg-white">
 
@@ -150,6 +128,7 @@ function Footer() {
       <div className="border-t border-slate-100 py-5">
         <Container>
           <div className="flex flex-wrap items-center justify-between gap-3">
+            <GoogleRating />
             <p className="text-[11.5px] text-slate-400">
               © {new Date().getFullYear()} Aadhirai Innovations. All rights reserved.
             </p>

@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useJsonLd } from '../hooks/useJsonLd.js'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import {
@@ -14,69 +14,55 @@ const PAGE_URL = 'https://www.aadhiraiinnovations.com/products/billing'
 
 /* ─── Schema ─────────────────────────────────────────────────────────── */
 function usePageSchema() {
-  useEffect(() => {
-    const schema = {
-      '@context': 'https://schema.org',
-      '@type': 'SoftwareApplication',
-      name: 'Aadhirai Billing',
-      url: 'https://www.aadhiraiinnovations.com/products/billing',
-      applicationCategory: 'BusinessApplication',
-      operatingSystem: 'Web, Cloud',
-      description:
-        'Multi-tenant billing and inventory management software for retail businesses in Tamil Nadu and across India. Every business gets its own isolated database, provisioned automatically at signup. Barcode billing, GST-compliant invoicing, and role-based staff access built in.',
-      screenshot: 'https://www.aadhiraiinnovations.com/media/billing.png',
-      areaServed: [
-        { '@type': 'State', name: 'Tamil Nadu' },
-        { '@type': 'Country', name: 'India' },
-      ],
-      offers: {
-        '@type': 'Offer',
-        seller: {
-          '@type': 'Organization',
-          name: 'Aadhirai Innovations',
-          url: 'https://www.aadhiraiinnovations.com',
-        },
-      },
-      featureList: [
-        'Instant self-signup with automatic database provisioning',
-        'Barcode and QR code billing',
-        'Dual stock tracking — serialized and bulk quantity',
-        'GST-compliant invoicing with HSN codes',
-        'Custom fields per business',
-        'Role-based staff access',
-        'Inventory CSV/Excel/PDF import and export',
-        'Admin-mediated password recovery',
-      ],
-      publisher: {
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Aadhirai Billing',
+    url: 'https://www.aadhiraiinnovations.com/products/billing',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web, Cloud',
+    description:
+      'Multi-tenant billing and inventory management software for retail businesses in Tamil Nadu and across India. Every business gets its own isolated database, provisioned automatically at signup. Barcode billing, GST-compliant invoicing, and role-based staff access built in.',
+    screenshot: 'https://www.aadhiraiinnovations.com/media/billing.png',
+    areaServed: [
+      { '@type': 'State', name: 'Tamil Nadu' },
+      { '@type': 'Country', name: 'India' },
+    ],
+    offers: {
+      '@type': 'Offer',
+      seller: {
         '@type': 'Organization',
         name: 'Aadhirai Innovations',
+        url: 'https://www.aadhiraiinnovations.com',
       },
-    }
+    },
+    featureList: [
+      'Instant self-signup with automatic database provisioning',
+      'Barcode and QR code billing',
+      'Dual stock tracking — serialized and bulk quantity',
+      'GST-compliant invoicing with HSN codes',
+      'Custom fields per business',
+      'Role-based staff access',
+      'Inventory CSV/Excel/PDF import and export',
+      'Admin-mediated password recovery',
+    ],
+    publisher: {
+      '@type': 'Organization',
+      name: 'Aadhirai Innovations',
+    },
+  }
 
-    const faqSchema = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: FAQS.map((f) => ({
-        '@type': 'Question',
-        name: f.q,
-        acceptedAnswer: { '@type': 'Answer', text: f.a },
-      })),
-    }
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQS.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  }
 
-    const s1 = document.createElement('script')
-    s1.type = 'application/ld+json'
-    s1.setAttribute('data-schema', 'billing-page')
-    s1.text = JSON.stringify(schema)
-    document.head.appendChild(s1)
-
-    const s2 = document.createElement('script')
-    s2.type = 'application/ld+json'
-    s2.setAttribute('data-schema', 'billing-page-faq')
-    s2.text = JSON.stringify(faqSchema)
-    document.head.appendChild(s2)
-
-    return () => { s1.remove(); s2.remove() }
-  }, [])
+  useJsonLd(schema, faqSchema)
 }
 
 /* ─── Content ────────────────────────────────────────────────────────── */

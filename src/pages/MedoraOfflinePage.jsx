@@ -1,3 +1,4 @@
+import { useJsonLd } from '../hooks/useJsonLd.js'
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Link, useSearchParams } from 'react-router-dom'
@@ -11,50 +12,41 @@ import { API_BASE } from '../lib/apiBase'
 
 /* ─── Schema: SoftwareApplication + FAQ ──────────────────────────────── */
 function usePageSchema() {
-  useEffect(() => {
-    const schemas = [
-      {
-        '@context': 'https://schema.org',
-        '@type': 'SoftwareApplication',
-        name: 'Medora Pharma — Offline Edition',
-        applicationCategory: 'BusinessApplication',
-        operatingSystem: 'Windows',
-        description:
-          'Offline pharmacy management software for India. Runs completely without internet — GST billing, FEFO inventory, and reports, with your data staying on your own computer.',
-        areaServed: { '@type': 'Country', name: 'India' },
-        offers: { '@type': 'Offer', seller: { '@type': 'Organization', name: 'Aadhirai Innovations' } },
-        featureList: [
-          'Works fully offline, no internet required',
-          'FEFO batch costing inventory',
-          'GST-compliant billing & invoicing',
-          'Customer & doctor accounts',
-          'Staff logins with restricted access',
-          'Automatic local backups',
-          'Reports',
-        ],
-      },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: [
-          { '@type': 'Question', name: 'What is the best offline pharmacy software in India?', acceptedAnswer: { '@type': 'Answer', text: 'Medora Pharma by Aadhirai Innovations is an offline-only pharmacy billing and inventory system built for Indian pharmacies, including Tamil Nadu. It runs entirely on your own Windows computer with GST-compliant billing, no internet dependency, and no monthly server costs.' } },
-          { '@type': 'Question', name: 'Does this need internet to run?', acceptedAnswer: { '@type': 'Answer', text: 'No — once installed, it works completely offline. Internet is only needed to download the installer and, once, to activate your license.' } },
-          { '@type': 'Question', name: 'Is it GST-compliant for Indian pharmacies?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Medora Pharma generates GST-compliant bills and reports, fully aligned with Indian pharmacy billing requirements — the same way whether you are online or not.' } },
-          { '@type': 'Question', name: 'What happens after the free trial?', acceptedAnswer: { '@type': 'Answer', text: 'The app shows a banner with days remaining, then blocks further use until you activate a purchased license — your data is never deleted, you just need to activate to keep working.' } },
-          { '@type': 'Question', name: 'Is my data backed up?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, the app takes automatic local backups on a schedule you control from Settings.' } },
-        ],
-      },
-    ]
-    const scripts = schemas.map((schema) => {
-      const s = document.createElement('script')
-      s.type = 'application/ld+json'
-      s.setAttribute('data-schema', 'medora-offline-page')
-      s.text = JSON.stringify(schema)
-      document.head.appendChild(s)
-      return s
-    })
-    return () => scripts.forEach((s) => s.remove())
-  }, [])
+  const schemas = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: 'Medora Pharma — Offline Edition',
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Windows',
+      description:
+        'Offline pharmacy management software for India. Runs completely without internet — GST billing, FEFO inventory, and reports, with your data staying on your own computer.',
+      areaServed: { '@type': 'Country', name: 'India' },
+      offers: { '@type': 'Offer', seller: { '@type': 'Organization', name: 'Aadhirai Innovations' } },
+      featureList: [
+        'Works fully offline, no internet required',
+        'FEFO batch costing inventory',
+        'GST-compliant billing & invoicing',
+        'Customer & doctor accounts',
+        'Staff logins with restricted access',
+        'Automatic local backups',
+        'Reports',
+      ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [
+        { '@type': 'Question', name: 'What is the best offline pharmacy software in India?', acceptedAnswer: { '@type': 'Answer', text: 'Medora Pharma by Aadhirai Innovations is an offline-only pharmacy billing and inventory system built for Indian pharmacies, including Tamil Nadu. It runs entirely on your own Windows computer with GST-compliant billing, no internet dependency, and no monthly server costs.' } },
+        { '@type': 'Question', name: 'Does this need internet to run?', acceptedAnswer: { '@type': 'Answer', text: 'No — once installed, it works completely offline. Internet is only needed to download the installer and, once, to activate your license.' } },
+        { '@type': 'Question', name: 'Is it GST-compliant for Indian pharmacies?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Medora Pharma generates GST-compliant bills and reports, fully aligned with Indian pharmacy billing requirements — the same way whether you are online or not.' } },
+        { '@type': 'Question', name: 'What happens after the free trial?', acceptedAnswer: { '@type': 'Answer', text: 'The app shows a banner with days remaining, then blocks further use until you activate a purchased license — your data is never deleted, you just need to activate to keep working.' } },
+        { '@type': 'Question', name: 'Is my data backed up?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, the app takes automatic local backups on a schedule you control from Settings.' } },
+      ],
+    },
+  ]
+
+  useJsonLd(schemas)
 }
 
 /* ─── Data ──────────────────────────────────────────────────────────── */

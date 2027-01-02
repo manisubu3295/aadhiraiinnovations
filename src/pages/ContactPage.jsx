@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, Mail, CheckCircle2 } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Mail, MessageCircle, CheckCircle2 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Container from '../components/ui/Container'
 import PatternBackground from '../components/ui/PatternBackground'
@@ -12,18 +12,29 @@ const fadeUp = {
 }
 
 const nextSteps = [
-  'We read it carefully — not a form acknowledgement, an actual read of what you\'ve shared.',
-  'We respond within one business day with follow-up questions or a proposal for a 30-minute call.',
-  'The call is a conversation, not a pitch. If we\'re not the right fit, we\'ll say so.',
-  'If it makes sense to proceed, we\'ll agree on scope and timeline before anything is signed.',
+  'We call or message you within one business day.',
+  'We ask how you work today and show you the software that fits.',
+  'We agree the price and timeline with you before any work starts.',
 ]
+
+const BUSINESS_TYPES = [
+  'Pharmacy or medical shop',
+  'Clinic or lab',
+  'Retail shop',
+  'Transport or logistics',
+  'Software company (engineering services)',
+  'Other',
+]
+
+const LABEL = 'block text-[11px] font-semibold uppercase tracking-[0.15em] text-slate-500 mb-2'
+const FIELD = 'w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-[13.5px] text-[#0B1F3A] placeholder-slate-400 outline-none transition-all focus:border-[#0B1F3A]/30 focus:ring-2 focus:ring-[#0B1F3A]/10'
 
 function ContactPage() {
   const [submitted, setSubmitted] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [error, setError] = useState('')
   const [form, setForm] = useState({
-    name: '', company: '', role: '', stage: '', service: '', situation: '',
+    name: '', contact: '', business: '', details: '',
   })
 
   function handleChange(e) {
@@ -36,17 +47,16 @@ function ContactPage() {
     setError('')
 
     const message = [
-      form.role && `Role: ${form.role}`,
-      form.stage && `Funding Stage: ${form.stage}`,
-      form.service && `Interested in: ${form.service}`,
-      form.situation && `\n${form.situation}`,
+      `Contact: ${form.contact}`,
+      `Business type: ${form.business}`,
+      form.details && `\n${form.details}`,
     ].filter(Boolean).join('\n')
 
     try {
       const response = await fetch(`${API_BASE}/api/enquiry`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: form.name, company: form.company, message }),
+        body: JSON.stringify({ name: form.name, contact: form.contact, message }),
       })
       const result = await response.json().catch(() => null)
 
@@ -81,7 +91,7 @@ function ContactPage() {
               <ArrowLeft className="h-4 w-4" />
               Back to Home
             </Link>
-            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500">Contact</span>
+            <span className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500">Contact</span>
             <h1
               className="mt-4 font-semibold tracking-[-0.04em] text-[#0B1F3A]"
               style={{ fontSize: 'clamp(2.2rem, 4vw, 3.4rem)' }}
@@ -89,9 +99,7 @@ function ContactPage() {
               Let's talk.
             </h1>
             <p className="mt-5 max-w-[46ch] text-[15px] text-slate-500 leading-[1.85]">
-              We take a small number of engagements at a time. If you're a CTO or VP Engineering at
-              a growth-stage software company, we're happy to have a real conversation about whether we're
-              the right fit.
+              Tell us what you run. We reply within one business day, in English or Tamil.
             </p>
           </motion.div>
         </Container>
@@ -112,97 +120,43 @@ function ContactPage() {
                 <div className="rounded-2xl border border-slate-200 bg-slate-50 p-10 text-center">
                   <CheckCircle2 className="mx-auto h-10 w-10 text-[#0B1F3A]/40" strokeWidth={1.5} />
                   <p className="mt-4 text-[15px] font-semibold text-[#0B1F3A]">Your enquiry is on its way.</p>
-                  <p className="mt-2 text-[13.5px] text-slate-500">We'll respond within one business day.</p>
+                  <p className="mt-2 text-[13.5px] text-slate-500">We'll call or message you within one business day.</p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid gap-5 sm:grid-cols-2">
-                    <div>
-                      <label className="block text-[11px] font-semibold uppercase tracking-[0.15em] text-slate-400 mb-2">Name</label>
-                      <input
-                        name="name"
-                        value={form.name}
-                        onChange={handleChange}
-                        required
-                        className="w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-[13.5px] text-[#0B1F3A] placeholder-slate-300 outline-none transition-all focus:border-[#0B1F3A]/30 focus:ring-2 focus:ring-[#0B1F3A]/08"
-                        placeholder="Your name"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-[11px] font-semibold uppercase tracking-[0.15em] text-slate-400 mb-2">Company</label>
-                      <input
-                        name="company"
-                        value={form.company}
-                        onChange={handleChange}
-                        required
-                        className="w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-[13.5px] text-[#0B1F3A] placeholder-slate-300 outline-none transition-all focus:border-[#0B1F3A]/30 focus:ring-2 focus:ring-[#0B1F3A]/08"
-                        placeholder="Company name"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid gap-5 sm:grid-cols-2">
-                    <div>
-                      <label className="block text-[11px] font-semibold uppercase tracking-[0.15em] text-slate-400 mb-2">Role</label>
-                      <select
-                        name="role"
-                        value={form.role}
-                        onChange={handleChange}
-                        required
-                        className="w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-[13.5px] text-[#0B1F3A] outline-none transition-all focus:border-[#0B1F3A]/30 focus:ring-2 focus:ring-[#0B1F3A]/08"
-                      >
-                        <option value="">Select your role</option>
-                        <option>CTO</option>
-                        <option>VP Engineering</option>
-                        <option>Engineering Manager</option>
-                        <option>Other</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label className="block text-[11px] font-semibold uppercase tracking-[0.15em] text-slate-400 mb-2">Funding Stage</label>
-                      <select
-                        name="stage"
-                        value={form.stage}
-                        onChange={handleChange}
-                        required
-                        className="w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-[13.5px] text-[#0B1F3A] outline-none transition-all focus:border-[#0B1F3A]/30 focus:ring-2 focus:ring-[#0B1F3A]/08"
-                      >
-                        <option value="">Select stage</option>
-                        <option>Pre-Series A</option>
-                        <option>Series A</option>
-                        <option>Series B</option>
-                        <option>Series C+</option>
-                      </select>
-                    </div>
+                  <div>
+                    <label htmlFor="name" className={LABEL}>Name</label>
+                    <input id="name" name="name" autoComplete="name" value={form.name} onChange={handleChange} required className={FIELD} placeholder="Your name" />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-semibold uppercase tracking-[0.15em] text-slate-400 mb-2">What would you like to discuss?</label>
-                    <select
-                      name="service"
-                      value={form.service}
+                    <label htmlFor="contact" className={LABEL}>Phone / WhatsApp number</label>
+                    <input
+                      id="contact"
+                      type="tel"
+                      autoComplete="tel"
+                      pattern="[+0-9 \-\(\)]{8,20}"
+                      title="10-digit mobile number, or with country code if outside India"
+                      name="contact"
+                      value={form.contact}
                       onChange={handleChange}
-                      className="w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-[13.5px] text-[#0B1F3A] outline-none transition-all focus:border-[#0B1F3A]/30 focus:ring-2 focus:ring-[#0B1F3A]/08"
-                    >
-                      <option value="">Select a service</option>
-                      <option>Production Readiness Audit</option>
-                      <option>Architecture Advisory Retainer</option>
-                      <option>Fixed-Scope Engineering</option>
-                      <option>Not sure yet</option>
+                      required
+                      className={FIELD}
+                      placeholder="+91 98765 43210"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="business" className={LABEL}>Your business</label>
+                    <select id="business" name="business" value={form.business} onChange={handleChange} required className={FIELD}>
+                      <option value="">Select one</option>
+                      {BUSINESS_TYPES.map((type) => <option key={type}>{type}</option>)}
                     </select>
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-semibold uppercase tracking-[0.15em] text-slate-400 mb-2">Tell us briefly about your current situation</label>
-                    <textarea
-                      name="situation"
-                      value={form.situation}
-                      onChange={handleChange}
-                      rows={5}
-                      required
-                      className="w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-[13.5px] text-[#0B1F3A] placeholder-slate-300 outline-none transition-all focus:border-[#0B1F3A]/30 focus:ring-2 focus:ring-[#0B1F3A]/08 resize-none"
-                      placeholder="3–5 sentences about your stack, team size, and what's driving the enquiry."
-                    />
+                    <label htmlFor="details" className={LABEL}>What do you need? (optional)</label>
+                    <textarea id="details" name="details" value={form.details} onChange={handleChange} rows={4} className={`${FIELD} resize-none`} placeholder="For example: billing and expiry alerts for one medical shop." />
                   </div>
 
                   <button
@@ -230,6 +184,21 @@ function ContactPage() {
             >
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400 mb-5">Direct contact</p>
+                <a
+                  href="https://wa.me/918508716957"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group mb-3 flex items-center justify-between rounded-xl border border-slate-200 bg-white px-5 py-4 transition-colors hover:border-slate-300"
+                >
+                  <div className="flex items-center gap-3">
+                    <MessageCircle className="h-4 w-4 text-slate-400 flex-none" strokeWidth={1.75} />
+                    <div>
+                      <div className="text-[13.5px] font-semibold text-[#0B1F3A]">WhatsApp</div>
+                      <div className="text-[11.5px] text-slate-500 mt-0.5">+91 8508716957</div>
+                    </div>
+                  </div>
+                  <ArrowRight className="h-4 w-4 text-slate-300 group-hover:text-slate-500 group-hover:translate-x-0.5 transition-all" strokeWidth={1.75} />
+                </a>
                 <a
                   href="mailto:info@aadhiraiinnovations.com"
                   className="group flex items-center justify-between rounded-xl border border-slate-200 bg-white px-5 py-4 transition-colors hover:border-slate-300"

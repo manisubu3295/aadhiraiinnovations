@@ -1,72 +1,18 @@
 # Robots.txt for Aadhirai Innovations
-# Last updated: 2026-04-19
+# Everyone is welcome, including search engines and the AI answer engines (GPTBot, OAI-SearchBot,
+# ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Google-Extended, Applebot-Extended),
+# so our pages can be found and cited. Plain-text summary for them: /llms.txt
 
-# Allow all crawlers by default
 User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /admin/
-Disallow: /.env*
-Disallow: /build/
-Disallow: /node_modules/
+Disallow: /portal/
 
-# Sitemap location — must match the www domain generate-sitemap.js writes into sitemap.xml and
-# every canonical tag sitewide uses (SiteLayout.jsx, index.html), or crawlers get a mixed signal
-# about which host is canonical.
-Sitemap: https://www.aadhiraiinnovations.com/sitemap.xml
-
-# Crawl delay (optional — tells bots to be respectful)
-Crawl-delay: 1
-
-# Common bots
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Slurp
-Allow: /
-
-# AI search and answer engines: allowed, so ChatGPT, Claude, Perplexity, Gemini and Copilot can
-# read and cite our pages (generative engine optimisation). Plain-text summary for them: /llms.txt
-User-agent: GPTBot
-Allow: /
-Disallow: /api/
-Disallow: /admin/
-
-User-agent: OAI-SearchBot
-Allow: /
-Disallow: /api/
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-Disallow: /api/
-Disallow: /admin/
-
-User-agent: Claude-SearchBot
-Allow: /
-Disallow: /api/
-
-User-agent: PerplexityBot
-Allow: /
-Disallow: /api/
-
-User-agent: Google-Extended
-Allow: /
-
-User-agent: Applebot-Extended
-Allow: /
-
-# Block bad bots
+# Crawlers we do not want
 User-agent: MJ12bot
-Disallow: /
-
 User-agent: AhrefsBot
-Disallow: /
-
 User-agent: SemrushBot
 Disallow: /
+
+Sitemap: https://www.aadhiraiinnovations.com/sitemap.xml

@@ -23,10 +23,20 @@ Key facts the course teaches:
 
 ## Business software
 
-- [Medora+ pharmacy billing software](https://www.aadhiraiinnovations.com/products/medora-plus)
+- [Medora+ pharmacy billing software](https://www.aadhiraiinnovations.com/products/medora-plus): Medora+ is India's AI-powered pharmacy management system. Billing, stock control, expiry tracking, GST compliance, and cloud sync. Demo available.
+- [Medora Offline, for Windows without internet](https://www.aadhiraiinnovations.com/products/medora-offline): Offline pharmacy management software for India and Tamil Nadu. No internet, no monthly server costs — GST billing, FEFO inventory, and reports run entirely on your own Windows computer. Free 30-day trial.
+- [Aadhirai Billing](https://www.aadhiraiinnovations.com/products/billing): Multi-tenant billing and inventory management — sign up and get your own isolated database in minutes.
+- [HR & Inventory](https://www.aadhiraiinnovations.com/products/hr-inventory): HR management and inventory control built for growing businesses.
+- [Transport & Logistics](https://www.aadhiraiinnovations.com/products/transport-logistics): Quotation-to-invoice, live fleet tracking, and delivery jobs for transport companies.
+- [Clinic pharmacy software](https://www.aadhiraiinnovations.com/products/clinic-pharmacy): Pharmacy software for clinics with their own dispensary — GST billing, credit billing, batch and expiry stock, doctor referrals and commissions, Tally export. Runs offline. Pairs with Aadhirai LIMS.
+- [Aadhirai LIMS, lab management](https://www.aadhiraiinnovations.com/products/lab-management): Laboratory information management software (LIMS) with HL7/ASTM analyzer interfacing — registration, GST billing, barcode samples, QC, and NABL-style QR-verified reports. Cloud, on-premise, or offline branch servers.
+- [Purchase Register, for construction sites](https://www.aadhiraiinnovations.com/products/purchase-register): Purchase software for construction sites — read vendor bills from a photo or PDF, make indents and purchase/work orders with per-site numbering, compare quotations, and keep the site workbook and stock register. Web and Android app.
+- [Moi Book, Tamil moi register app](https://www.aadhiraiinnovations.com/products/moi-book): Record moi at weddings and family functions by speaking in Tamil — names, villages, amounts, and jewels. Final list by village as PDF, WhatsApp, or Excel; tracks what to return. Works offline. Free on Google Play.
+- [Pricing](https://www.aadhiraiinnovations.com/pricing): Pricing for Medora+ pharmacy software, Medora Offline licenses, and Aadhirai Billing. Custom-scoped pricing for our other business systems.
+- [Case studies](https://www.aadhiraiinnovations.com/case-studies): Client results and delivered work from Aadhirai Innovations — clinics, pharmacies, retailers, and transport operators running on our pharmacy, lab, billing, and logistics software, websites, and SEO.
 - [Pharmacy billing software by city](https://www.aadhiraiinnovations.com/pharmacy-billing-software)
-- [HR software](https://www.aadhiraiinnovations.com/hrm-software)
-- [Transport and logistics software](https://www.aadhiraiinnovations.com/transport-software)
+- [HR software by city](https://www.aadhiraiinnovations.com/hrm-software)
+- [Transport and logistics software by city](https://www.aadhiraiinnovations.com/transport-software)
 
 ## Company
 

@@ -8,6 +8,7 @@ import { API_BASE } from '../../lib/apiBase'
 function ContactSection() {
   const [formData, setFormData] = useState({
     name: '',
+    contact: '',
     company: '',
     city: '',
     message: '',
@@ -30,7 +31,7 @@ function ContactSection() {
       const response = await fetch(`${API_BASE}/api/enquiry`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, message: `Contact: ${formData.contact}\n${formData.message}` }),
       })
 
       const contentType = response.headers.get('content-type') || ''
@@ -52,7 +53,7 @@ function ContactSection() {
       }
 
       setStatus({ type: 'success', message: 'Enquiry sent successfully. We will contact you shortly.' })
-      setFormData({ name: '', company: '', city: '', message: '' })
+      setFormData({ name: '', contact: '', company: '', city: '', message: '' })
     } catch (error) {
       setStatus({ type: 'error', message: error.message || 'Failed to send enquiry. Please try again.' })
     } finally {
@@ -94,6 +95,19 @@ function ContactSection() {
                 />
               </label>
             </div>
+            <label className="mt-4 flex flex-col gap-2 text-sm font-medium text-slate-700">
+              Phone / WhatsApp number
+              <input
+                type="tel"
+                pattern="[+0-9 \-\(\)]{8,20}"
+                title="10-digit mobile number, or with country code if outside India"
+                name="contact"
+                value={formData.contact}
+                onChange={handleChange}
+                required
+                className="rounded-md border border-slate-300 px-4 py-2.5 text-slate-700 outline-none transition-colors focus:border-[#0B1F3A]"
+              />
+            </label>
             <label className="mt-4 flex flex-col gap-2 text-sm font-medium text-slate-700">
               City
               <input

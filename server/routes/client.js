@@ -142,7 +142,7 @@ router.post('/tickets', upload.array('attachments', 5), async (req, res) => {
       ticketNumber,
       subject: trimmedSubject,
       clientName: req.clientUser.name,
-      description: trimmedDescription.replace(/\n/g, '<br/>'),
+      description: trimmedDescription,
     })
     sendMail({
       to: settings.ticketNotifyEmail,
@@ -233,7 +233,7 @@ router.post('/tickets/:id/messages', upload.array('attachments', 5), async (req,
       ticketNumber: ticket.ticketNumber,
       subject: ticket.subject,
       clientName: req.clientUser.name,
-      body: trimmedBody.replace(/\n/g, '<br/>'),
+      body: trimmedBody,
     })
     sendMail({
       to: settings.ticketNotifyEmail,

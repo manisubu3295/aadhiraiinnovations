@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useJsonLd } from '../hooks/useJsonLd.js'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
@@ -19,65 +19,55 @@ const DEMO_CREDENTIALS = [
 // visible FAQ section) so the structured data can never drift out of sync with what's on-page —
 // mirrors HrInventoryPage.jsx's usePageSchema() pattern.
 function usePageSchema(faqs) {
-  useEffect(() => {
-    const schemas = [
-      {
-        '@context': 'https://schema.org',
-        '@type': 'SoftwareApplication',
-        name: 'Aadhirai Transport & Logistics',
-        url: 'https://www.aadhiraiinnovations.com/products/transport-logistics',
-        applicationCategory: 'BusinessApplication',
-        operatingSystem: 'Web, Cloud',
-        description:
-          'Transport and logistics software for Indian fleet operators — quotation-to-invoice conversion, live GPS driver tracking, delivery job tracking, fleet and driver management, expense management, and revenue reporting in one system.',
-        screenshot: 'https://www.aadhiraiinnovations.com/media/billing.png',
-        offers: {
-          '@type': 'Offer',
-          seller: {
-            '@type': 'Organization',
-            name: 'Aadhirai Innovations',
-            url: 'https://www.aadhiraiinnovations.com',
-          },
-        },
-        featureList: [
-          'Quotation to invoice conversion',
-          'Live GPS driver tracking',
-          'Configurable invoice/quotation numbering',
-          'Delivery job tracking with driver status updates',
-          'Driver and fleet management',
-          'Expense management with approval workflow',
-          'Item catalog and configurable rate units',
-          'PDF and email invoice/quotation delivery',
-          'Revenue dashboard and reports',
-          'Role-based access for admin and drivers',
-          'Statement of account for client billing',
-        ],
-        publisher: {
+  const schemas = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: 'Aadhirai Transport & Logistics',
+      url: 'https://www.aadhiraiinnovations.com/products/transport-logistics',
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web, Cloud',
+      description:
+        'Transport and logistics software for Indian fleet operators — quotation-to-invoice conversion, live GPS driver tracking, delivery job tracking, fleet and driver management, expense management, and revenue reporting in one system.',
+      screenshot: 'https://www.aadhiraiinnovations.com/media/billing.png',
+      offers: {
+        '@type': 'Offer',
+        seller: {
           '@type': 'Organization',
           name: 'Aadhirai Innovations',
+          url: 'https://www.aadhiraiinnovations.com',
         },
       },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: faqs.map((faq) => ({
-          '@type': 'Question',
-          name: faq.q,
-          acceptedAnswer: { '@type': 'Answer', text: faq.a },
-        })),
+      featureList: [
+        'Quotation to invoice conversion',
+        'Live GPS driver tracking',
+        'Configurable invoice/quotation numbering',
+        'Delivery job tracking with driver status updates',
+        'Driver and fleet management',
+        'Expense management with approval workflow',
+        'Item catalog and configurable rate units',
+        'PDF and email invoice/quotation delivery',
+        'Revenue dashboard and reports',
+        'Role-based access for admin and drivers',
+        'Statement of account for client billing',
+      ],
+      publisher: {
+        '@type': 'Organization',
+        name: 'Aadhirai Innovations',
       },
-    ]
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: { '@type': 'Answer', text: faq.a },
+      })),
+    },
+  ]
 
-    const scripts = schemas.map((schema) => {
-      const s = document.createElement('script')
-      s.type = 'application/ld+json'
-      s.setAttribute('data-schema', 'transport-logistics-page')
-      s.text = JSON.stringify(schema)
-      document.head.appendChild(s)
-      return s
-    })
-    return () => scripts.forEach((s) => s.remove())
-  }, [faqs])
+  useJsonLd(schemas)
 }
 
 /* ─── Features ───────────────────────────────────────────────────────── */
@@ -423,7 +413,7 @@ export default function TransportLogisticsPage() {
           <div className="mt-6 flex flex-wrap gap-2">
             {[
               { label: 'Chennai', href: '/transport-software/chennai' },
-              { label: 'Mumbai', href: '/transport-software/mumbai' },
+              { label: 'Mumbai', href: '/transport-software/mumbai-city' },
               { label: 'Delhi', href: '/transport-software/delhi' },
               { label: 'Bengaluru', href: '/transport-software/bengaluru' },
               { label: 'Hyderabad', href: '/transport-software/hyderabad' },

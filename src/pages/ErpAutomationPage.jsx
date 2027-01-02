@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useJsonLd } from '../hooks/useJsonLd.js'
+import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import {
@@ -10,45 +11,38 @@ import Container from '../components/ui/Container'
 
 /* ─── Schema ─────────────────────────────────────────────────────────── */
 function usePageSchema() {
-  useEffect(() => {
-    const schema = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'What ERP systems do you build for Indian SMEs?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Aadhirai Innovations builds custom ERP systems for Indian small and mid-sized businesses covering inventory management, multi-location operations, workflow automation, AI analytics, and process intelligence. Systems are delivered in structured phases with full post-launch support.',
-          },
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'What ERP systems do you build for Indian SMEs?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Aadhirai Innovations builds custom ERP systems for Indian small and mid-sized businesses covering inventory management, multi-location operations, workflow automation, AI analytics, and process intelligence. Systems are delivered in structured phases with full post-launch support.',
         },
-        {
-          '@type': 'Question',
-          name: 'What is workflow automation for Indian businesses?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Workflow automation replaces manual, repetitive business processes with AI-driven routing and decision support. Examples include automated approval workflows, purchase order processing, inventory reorder triggers, and staff task routing — reducing manual overhead by 60–80%.',
-          },
+      },
+      {
+        '@type': 'Question',
+        name: 'What is workflow automation for Indian businesses?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Workflow automation replaces manual, repetitive business processes with AI-driven routing and decision support. Examples include automated approval workflows, purchase order processing, inventory reorder triggers, and staff task routing — reducing manual overhead by 60–80%.',
         },
-        {
-          '@type': 'Question',
-          name: 'Do you build ERP systems that work offline in India?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Yes. We build offline-first ERP systems that operate without continuous internet connectivity — essential for many Indian business environments. Cloud sync and centralised reporting work when connectivity is available.',
-          },
+      },
+      {
+        '@type': 'Question',
+        name: 'Do you build ERP systems that work offline in India?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes. We build offline-first ERP systems that operate without continuous internet connectivity — essential for many Indian business environments. Cloud sync and centralised reporting work when connectivity is available.',
         },
-      ],
-    }
+      },
+    ],
+  }
 
-    const script = document.createElement('script')
-    script.type = 'application/ld+json'
-    script.setAttribute('data-schema', 'erp-page')
-    script.text = JSON.stringify(schema)
-    document.head.appendChild(script)
-    return () => script.remove()
-  }, [])
+  useJsonLd(schema)
 }
 
 /* ─── Data ───────────────────────────────────────────────────────────── */

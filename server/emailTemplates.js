@@ -237,9 +237,15 @@ export async function getTemplate(key) {
   return fallback
 }
 
+const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }
+const UNESCAPES = Object.fromEntries(Object.entries(ESCAPES).map(([char, entity]) => [entity, char]))
+
+// Values often come from public forms, so the HTML body gets them as text, never as markup. Pass
+// plain text with ordinary newlines; they become line breaks here. The subject is not HTML.
 export function renderTemplate(template, vars) {
-  const fill = (str) => str.replace(/\{\{\s*(\w+)\s*\}\}/g, (_, key) => (vars[key] ?? ''))
-  return { subject: fill(template.subject), html: fill(template.bodyHtml) }
+  const fill = (str, format) => str.replace(/\{\{\s*(\w+)\s*\}\}/g, (_, key) => format(String(vars[key] ?? '')))
+  const asHtml = (value) => value.replace(/[&<>"']/g, (char) => ESCAPES[char]).replace(/\r?\n/g, '<br/>')
+  return { subject: fill(template.subject, (value) => value), html: fill(template.bodyHtml, asHtml) }
 }
 
 export function htmlToText(html) {
@@ -247,6 +253,7 @@ export function htmlToText(html) {
     .replace(/<br\s*\/?>/gi, '\n')
     .replace(/<\/p>/gi, '\n\n')
     .replace(/<[^>]+>/g, '')
+    .replace(/&(amp|lt|gt|quot|#39);/g, (entity) => UNESCAPES[entity])
     .replace(/\n{3,}/g, '\n\n')
     .trim()
 }

@@ -48,7 +48,7 @@ function CareersPage() {
               <ArrowLeft className="h-4 w-4" />
               Back to Home
             </Link>
-            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500">Careers</span>
+            <span className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500">Careers</span>
             <h1
               className="mt-4 font-semibold tracking-[-0.04em] text-[#0B1F3A]"
               style={{ fontSize: 'clamp(2.2rem, 4vw, 3.4rem)' }}

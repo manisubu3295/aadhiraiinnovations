@@ -7,7 +7,7 @@
 import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
-import { states } from './src/data/locationSlugs.js'
+import { states, CURATED_SLUGS } from './src/data/locationSlugs.js'
 import { states as hrmStates } from './src/data/hrmLocationSlugs.js'
 import { states as transportStates } from './src/data/transportLocationSlugs.js'
 import { aiStates } from './src/data/aiCourseLocations.js'
@@ -106,6 +106,13 @@ const districtPages = states.flatMap(({ districts }) =>
   }))
 )
 
+// Some hand-written pages are towns, not districts (Peravurani, Pattukottai, ...), so the district
+// list above misses them. A page absent from the sitemap is not pre-rendered and would 404.
+const districtSlugs = new Set(states.flatMap(({ districts }) => districts.map(({ slug }) => slug)))
+const townPages = [...CURATED_SLUGS]
+  .filter((slug) => !districtSlugs.has(slug))
+  .map((slug) => ({ path: `/pharmacy-billing-software/${slug}`, lastmod: today, priority: '0.6', changefreq: 'monthly' }))
+
 // National hrm-software local SEO — hub -> state -> district, same mechanics as the pharmacy
 // tree above but a fully independent slug source (src/data/hrmLocationSlugs.js), since its
 // curated cities/aliases don't necessarily match pharmacy's.
@@ -161,13 +168,14 @@ const aiCoursePages = [
 ]
 
 // Combine all pages
+// Warangal is listed twice in the district data; /warangal-telangana redirects to /warangal.
 const allPages = [
   ...staticPages, ...productPages, ...blogPages,
-  ...locationHubPage, ...statePages, ...districtPages,
+  ...locationHubPage, ...statePages, ...districtPages, ...townPages,
   ...hrmLocationHubPage, ...hrmStatePages, ...hrmDistrictPages,
   ...transportLocationHubPage, ...transportStatePages, ...transportDistrictPages,
   ...aiCoursePages,
-]
+].filter((p) => !p.path.endsWith('/warangal-telangana'))
 
 // Generate XML
 const xmlHeader = '<?xml version="1.0" encoding="UTF-8"?>'

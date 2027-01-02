@@ -176,6 +176,15 @@ const products = [
       { metric: 'Faster turnaround',  description: 'Worklists, TAT tracking, and auto-approval rules get verified reports out sooner.' },
       { metric: 'Full traceability',  description: 'Every sample, result change, and approval recorded in a complete audit trail.' },
     ],
+    faq: [
+      { q: 'What is a LIMS?', a: 'A laboratory information management system runs a lab from patient registration to the final report. Aadhirai LIMS covers registration, GST billing, barcode sample collection, result entry, verification, report delivery, quality control and stock.' },
+      { q: 'Can it read results directly from lab analyzers?', a: 'Yes. It connects to analyzers using the HL7 and ASTM protocols over TCP or serial cable, so results do not have to be typed again. Tell us your analyzer models so we can confirm each connection.' },
+      { q: 'Does it work when the internet is down?', a: 'A branch server keeps registration, billing, results and printing working without internet, and syncs when the connection returns. It can also run only on your own premises.' },
+      { q: 'Cloud or on our own server?', a: 'Either. It runs in the cloud, on a server in your lab, or as a branch server that works offline and syncs with the cloud.' },
+      { q: 'How do patients receive reports?', a: 'As a PDF report with QR verification, by print, secure link, SMS, WhatsApp or email. Patients and doctors can also use an OTP sign-in portal.' },
+      { q: 'Does it include quality control?', a: 'Yes. Manual and analyzer QC with Westgard rules and Levey-Jennings charts, and you can block automatic approval when QC fails.' },
+      { q: 'How much does it cost?', a: 'The price depends on the number of branches and analyzers, so we quote it after a short discussion. Message us on WhatsApp at +91 8508716957 for a demo and a quotation.' },
+    ],
   },
   {
     slug:        'clinic-pharmacy',
@@ -207,6 +216,15 @@ const products = [
       { metric: 'Faster dispensing', description: 'Counter billing in seconds, so patients aren\'t kept waiting after consultation.' },
       { metric: 'Less expiry loss',  description: 'Batch-level stock and expiry visibility before medicines go to waste.' },
       { metric: 'Clear accounts',    description: 'Credit dues, collections, doctor commissions, and Tally export — no side registers.' },
+    ],
+    faq: [
+      { q: 'What is clinic pharmacy software?', a: 'It is billing and medicine stock software for a clinic or hospital that runs its own dispensary. Aadhirai Clinic Pharmacy covers GST billing, credit billing and collections, batch and expiry stock, purchasing, doctor referrals and commissions.' },
+      { q: 'Does it work without internet?', a: 'Yes. It runs on a Windows computer inside the clinic and other computers on the same network use it through a web browser. It can also be hosted online if you need remote access.' },
+      { q: 'What do we need to install it?', a: 'One Windows computer to act as the server, with PostgreSQL installed on it, and our Windows installer. The other computers only need a web browser.' },
+      { q: 'Can it calculate doctor referral commissions?', a: 'Yes. Commission can be set per doctor as a percentage or a fixed amount, with a minimum sale value, and there are doctor referral reports.' },
+      { q: 'Does it connect with a clinic laboratory?', a: 'Yes. When paired with Aadhirai LIMS, the pharmacy and the lab share one patient and doctor list.' },
+      { q: 'Can our accountant use the data in Tally?', a: 'Yes. Sales can be exported for Tally.' },
+      { q: 'How much does it cost?', a: 'The price depends on your setup, so we quote it after a short discussion. Message us on WhatsApp at +91 8508716957 for a demo and a quotation.' },
     ],
   },
   {

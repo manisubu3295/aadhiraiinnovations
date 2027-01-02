@@ -102,11 +102,11 @@ export function aiCoursePage(pathname) {
 // Puts a page's head tags and body into the built index.html, replacing the homepage defaults.
 export function renderInto(indexHtml, pg) {
   let html = indexHtml
-    .replace(/<title>[\s\S]*?<\/title>/, '')
-    .replace(/<meta\s+name="description"[\s\S]*?\/>/, '')
-    .replace(/<link\s+rel="canonical"[^>]*>/, '')
-    .replace(/<meta\s+property="og:(url|title|description|locale)"[\s\S]*?\/>/g, '')
-    .replace(/<meta\s+name="twitter:(title|description)"[\s\S]*?\/>/g, '')
+    .replace(/<title[^>]*>[\s\S]*?<\/title>/, '')
+    .replace(/<meta[^>]*?\sname="description"[\s\S]*?\/>/, '')
+    .replace(/<link[^>]*?rel="canonical"[^>]*>/, '')
+    .replace(/<meta[^>]*?\sproperty="og:(url|title|description|locale)"[\s\S]*?\/>/g, '')
+    .replace(/<meta[^>]*?\sname="twitter:(title|description)"[\s\S]*?\/>/g, '')
     .replace('</head>', `    ${pg.head}\n  </head>`)
     .replace(/<div id="root">\s*<\/div>/, `<div id="root">${pg.body}</div>`)
   if (pg.lang === 'ta') html = html.replace('<html lang="en">', '<html lang="ta">')

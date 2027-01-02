@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useJsonLd } from '../hooks/useJsonLd.js'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import {
@@ -8,54 +8,48 @@ import {
 } from 'lucide-react'
 import Container from '../components/ui/Container'
 import Breadcrumbs from '../components/ui/Breadcrumbs'
+import PageFaq from '../components/sections/PageFaq'
 import { useVisitorLocation } from '../hooks/useVisitorLocation'
 
 /* ─── Schema ─────────────────────────────────────────────────────────── */
 function usePageSchema() {
-  useEffect(() => {
-    const schema = {
-      '@context': 'https://schema.org',
-      '@type': 'SoftwareApplication',
-      name: 'Medora+',
-      url: 'https://www.aadhiraiinnovations.com/products/medora-plus',
-      applicationCategory: 'BusinessApplication',
-      operatingSystem: 'Windows, Web, Cloud',
-      description:
-        "India's AI-powered pharmacy management software. GST-compliant billing, intelligent stock forecasting, medicine expiry tracking, offline-first with cloud sync. Built for Indian pharmacies.",
-      screenshot: 'https://www.aadhiraiinnovations.com/media/billing.png',
-      offers: {
-        '@type': 'Offer',
-        seller: {
-          '@type': 'Organization',
-          name: 'Aadhirai Innovations',
-          url: 'https://www.aadhiraiinnovations.com',
-        },
-      },
-      featureList: [
-        'GST-compliant billing with HSN codes',
-        'AI-powered demand forecasting',
-        'Medicine expiry alert system',
-        'Offline-first architecture',
-        'Cloud sync and remote analytics',
-        'Real-time inventory management',
-        'Batch and supplier tracking',
-        'Role-based access control',
-        'Automated business reports',
-        'Multi-branch support',
-      ],
-      publisher: {
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Medora+',
+    url: 'https://www.aadhiraiinnovations.com/products/medora-plus',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Windows, Web, Cloud',
+    description:
+      "India's AI-powered pharmacy management software. GST-compliant billing, intelligent stock forecasting, medicine expiry tracking, offline-first with cloud sync. Built for Indian pharmacies.",
+    screenshot: 'https://www.aadhiraiinnovations.com/media/billing.png',
+    offers: {
+      '@type': 'Offer',
+      seller: {
         '@type': 'Organization',
         name: 'Aadhirai Innovations',
+        url: 'https://www.aadhiraiinnovations.com',
       },
-    }
+    },
+    featureList: [
+      'GST-compliant billing with HSN codes',
+      'AI-powered demand forecasting',
+      'Medicine expiry alert system',
+      'Offline-first architecture',
+      'Cloud sync and remote analytics',
+      'Real-time inventory management',
+      'Batch and supplier tracking',
+      'Role-based access control',
+      'Automated business reports',
+      'Multi-branch support',
+    ],
+    publisher: {
+      '@type': 'Organization',
+      name: 'Aadhirai Innovations',
+    },
+  }
 
-    const script = document.createElement('script')
-    script.type = 'application/ld+json'
-    script.setAttribute('data-schema', 'medora-plus-page')
-    script.text = JSON.stringify(schema)
-    document.head.appendChild(script)
-    return () => script.remove()
-  }, [])
+  useJsonLd(schema)
 }
 
 /* ─── Data ───────────────────────────────────────────────────────────── */
@@ -99,6 +93,45 @@ const features = [
     icon: ShieldCheck,
     title: 'Role-Based Access',
     description: 'Separate access levels for billing staff, pharmacists, managers, and owners. Full audit trail of all transactions.',
+  },
+]
+
+const faqs = [
+  {
+    q: 'How does Medora+ work without internet?',
+    a: 'Medora+ is built on an offline-first architecture. All billing, inventory, and reporting features work completely offline. When internet is available, data automatically syncs to the cloud.',
+  },
+  {
+    q: 'Is Medora+ GST-compliant?',
+    a: 'Yes, Medora+ is fully GST-compliant with HSN code management, GSTIN validation, automatic tax calculations, and audit-ready invoices. Every transaction is GST-ready for compliance and tax filing.',
+  },
+  {
+    q: 'What is the pricing model for Medora+?',
+    a: 'Medora+ pricing starts at ₹5,000/month for single pharmacy locations and ₹12,000/month for multi-location chains. A free 30-day trial is available. Pricing varies based on features and number of locations.',
+  },
+  {
+    q: 'How long does implementation take?',
+    a: 'Most pharmacies go live with Medora+ within 1-2 weeks. Implementation includes setup, data migration from existing systems, staff training, and go-live support. We minimize disruption to your daily operations.',
+  },
+  {
+    q: 'Can Medora+ track medicine expiry dates?',
+    a: 'Yes. Medora+ tracks batch-level expiry dates automatically. You receive alerts 30 days before expiry, and expired items are flagged during billing to prevent accidental sales.',
+  },
+  {
+    q: 'Does Medora+ support multiple pharmacy locations?',
+    a: 'Yes. Medora+ supports unlimited locations with centralized reporting. Each location has its own user login, but all data syncs to a single dashboard for branch-wide visibility and reporting.',
+  },
+  {
+    q: 'What reports does Medora+ generate?',
+    a: 'Medora+ generates daily sales summaries, profit margin analysis, stock turnover reports, top-selling medicines, supplier performance reports, and automated business analytics — all without manual work.',
+  },
+  {
+    q: 'Can I migrate my existing pharmacy data to Medora+?',
+    a: 'Yes. We help migrate your existing stock lists, customer records, and historical data. Data migration is included in the implementation process.',
+  },
+  {
+    q: 'What is the difference between Medora+ and Medora Offline?',
+    a: 'Medora+ is a monthly cloud product that keeps working without internet and syncs when you are back online. Medora Offline runs only on your own Windows computer, is paid per licence term with no monthly server cost, and needs internet only to download and activate it.',
   },
 ]
 
@@ -353,90 +386,7 @@ export default function MedoraPlusPage() {
         </Container>
       </section>
 
-      {/* ── FAQ Section ───────────────────────────────────────────────── */}
-      <section className="bg-slate-50 border-y border-slate-100 py-16 md:py-20 lg:py-24">
-        <Container>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.65 }}
-            className="mb-12"
-          >
-            <div className="flex items-center gap-3 mb-5">
-              <div className="h-px w-10 bg-slate-300" />
-              <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-400">
-                FAQ
-              </span>
-            </div>
-            <h2 className="text-3xl font-semibold tracking-tight text-[#0B1F3A] sm:text-4xl max-w-xl leading-[1.2]">
-              Frequently Asked Questions about Medora+
-            </h2>
-          </motion.div>
-
-          <div
-            itemScope
-            itemType="https://schema.org/FAQPage"
-            className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 max-w-3xl"
-          >
-            {[
-              {
-                q: 'How does Medora+ work without internet?',
-                a: 'Medora+ is built on an offline-first architecture. All billing, inventory, and reporting features work completely offline. When internet is available, data automatically syncs to the cloud.',
-              },
-              {
-                q: 'Is Medora+ GST-compliant?',
-                a: 'Yes, Medora+ is fully GST-compliant with HSN code management, GSTIN validation, automatic tax calculations, and audit-ready invoices. Every transaction is GST-ready for compliance and tax filing.',
-              },
-              {
-                q: 'What is the pricing model for Medora+?',
-                a: 'Medora+ pricing starts at ₹5,000/month for single pharmacy locations and ₹12,000/month for multi-location chains. A free 30-day trial is available. Pricing varies based on features and number of locations.',
-              },
-              {
-                q: 'How long does implementation take?',
-                a: 'Most pharmacies go live with Medora+ within 1-2 weeks. Implementation includes setup, data migration from existing systems, staff training, and go-live support. We minimize disruption to your daily operations.',
-              },
-              {
-                q: 'Can Medora+ track medicine expiry dates?',
-                a: 'Yes. Medora+ tracks batch-level expiry dates automatically. You receive alerts 30 days before expiry, and expired items are flagged during billing to prevent accidental sales.',
-              },
-              {
-                q: 'Does Medora+ support multiple pharmacy locations?',
-                a: 'Yes. Medora+ supports unlimited locations with centralized reporting. Each location has its own user login, but all data syncs to a single dashboard for branch-wide visibility and reporting.',
-              },
-              {
-                q: 'What reports does Medora+ generate?',
-                a: 'Medora+ generates daily sales summaries, profit margin analysis, stock turnover reports, top-selling medicines, supplier performance reports, and automated business analytics — all without manual work.',
-              },
-              {
-                q: 'Can I migrate my existing pharmacy data to Medora+?',
-                a: 'Yes. We help migrate your existing stock lists, customer records, and historical data. Data migration is included in the implementation process.',
-              },
-            ].map((faq, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.05, duration: 0.5 }}
-                itemScope
-                itemProp="mainEntity"
-                itemType="https://schema.org/Question"
-                className="rounded-lg border border-slate-200 bg-white p-6"
-              >
-                <h3 itemProp="name" className="text-sm font-semibold text-[#0B1F3A] mb-3">
-                  {faq.q}
-                </h3>
-                <div itemProp="acceptedAnswer" itemType="https://schema.org/Answer">
-                  <p itemProp="text" className="text-sm text-slate-600 leading-relaxed">
-                    {faq.a}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </Container>
-      </section>
+      <PageFaq title="Frequently Asked Questions about Medora+" items={faqs} />
 
       {/* ── City Pages Links ──────────────────────────────────────────── */}
       <section className="bg-white border-t border-slate-100 py-16 md:py-20 lg:py-24">

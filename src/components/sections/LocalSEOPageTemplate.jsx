@@ -34,7 +34,7 @@ const cityPageData = {
     intro: {
       headline: 'Pharmacy Billing Software in Peravurani',
       subheading: 'For Medical Shops, Pharmacies & Retail Chains',
-      body: `Peravurani's pharmacy and medical retail business is growing. Whether you're managing a single medical shop on Main Street or multiple locations across town, billing accuracy and GST compliance are non-negotiable. Most pharmacy owners in Peravurani still use outdated systems or manual spreadsheets — leading to billing errors, lost time at the counter, and compliance risk.\n\nMedora+ is a pharmacy billing software built specifically for Indian pharmacies, made right here in Peravurani by Aadhirai Innovations. It's designed to work in your business environment: offline-first operation (works even when internet cuts out), GST-ready billing, expiry tracking, and real-time stock management. Hundreds of pharmacy owners across Tamil Nadu—including several in Peravurani—now run their daily operations using Medora+.`,
+      body: `Peravurani's pharmacy and medical retail business is growing. Whether you're managing a single medical shop on Main Street or multiple locations across town, billing accuracy and GST compliance are non-negotiable. Most pharmacy owners in Peravurani still use outdated systems or manual spreadsheets — leading to billing errors, lost time at the counter, and compliance risk.\n\nMedora+ is a pharmacy billing software built specifically for Indian pharmacies, made right here in Peravurani by Aadhirai Innovations. It's designed to work in your business environment: offline-first operation (works even when internet cuts out), GST-ready billing, expiry tracking, and real-time stock management. Vasantham Pharmacy in Thanjavur runs its billing and stock management on Medora+.`,
     },
 
     whatProductDoes: {
@@ -179,7 +179,7 @@ const cityPageData = {
     intro: {
       headline: 'Pharmacy Billing Software in Pattukottai',
       subheading: 'For Medical Shops, Pharmacies & Retail Chains',
-      body: `Pattukottai's medical retail sector is active—medical shops on every main road serving both local customers and visitors. Managing billing across busy hours, tracking inventory accurately, and staying GST-compliant is a daily challenge. Most pharmacy owners in Pattukottai still rely on manual registers or basic spreadsheets, losing time at the counter and facing compliance risk.\n\nMedora+ is pharmacy billing software built for Indian pharmacies. It's designed for your business: offline-first (works when internet cuts out), GST-ready billing, expiry tracking, and real-time inventory. Made by Aadhirai Innovations, a software company based in nearby Peravurani. Hundreds of pharmacies across Tamil Nadu—including several in Pattukottai—now use Medora+ daily.`,
+      body: `Pattukottai's medical retail sector is active—medical shops on every main road serving both local customers and visitors. Managing billing across busy hours, tracking inventory accurately, and staying GST-compliant is a daily challenge. Most pharmacy owners in Pattukottai still rely on manual registers or basic spreadsheets, losing time at the counter and facing compliance risk.\n\nMedora+ is pharmacy billing software built for Indian pharmacies. It's designed for your business: offline-first (works when internet cuts out), GST-ready billing, expiry tracking, and real-time inventory. Made by Aadhirai Innovations, a software company based in nearby Peravurani. Vasantham Pharmacy in Thanjavur runs its billing and stock management on Medora+.`,
     },
 
     whatProductDoes: {
@@ -1444,7 +1444,7 @@ const cityPageData = {
     intro: {
       headline: 'Pharmacy Billing Software in Visakhapatnam',
       subheading: 'For Medical Shops, Pharmacies & Retail Chains',
-      body: `Visakhapatnam's pharmaceutical market is large and competitive. Medical shops are spread across the port city and surrounding areas. Accurate billing, inventory management, and GST compliance are non-negotiable. Yet most Visakhapatnam pharmacies still use outdated systems or manual billing—losing efficiency and facing compliance risks.\n\nMedora+ is pharmacy billing software designed for Indian pharmacies and trusted by pharmacies across South India. Built for your environment: offline-first (works during internet outages), GST-ready billing, batch-level expiry tracking, multi-location support. Aadhirai Innovations provides dedicated support for Visakhapatnam-based pharmacies.`,
+      body: `Visakhapatnam's pharmaceutical market is large and competitive. Medical shops are spread across the port city and surrounding areas. Accurate billing, inventory management, and GST compliance are non-negotiable. Yet most Visakhapatnam pharmacies still use outdated systems or manual billing—losing efficiency and facing compliance risks.\n\nMedora+ is pharmacy billing software designed for Indian pharmacies. Built for your environment: offline-first (works during internet outages), GST-ready billing, batch-level expiry tracking, multi-location support. Aadhirai Innovations provides dedicated support for Visakhapatnam-based pharmacies.`,
     },
 
     whatProductDoes: {

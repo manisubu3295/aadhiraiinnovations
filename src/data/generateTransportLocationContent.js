@@ -131,6 +131,9 @@ const USE_CASES = {
   ],
 }
 
+// District names found in more than one state; their titles need the state.
+const SHARED_NAMES = new Set(['Bilaspur', 'Hamirpur', 'Pratapgarh'])
+
 export function buildDistrictPageData({ district, state, neighboringDistricts = [] }) {
   const neighbor = neighboringDistricts[0] || state
   const ctx = { district, state, neighbor }
@@ -142,7 +145,7 @@ export function buildDistrictPageData({ district, state, neighboringDistricts = 
     productSlug: 'transport-software',
     tagline: 'Transport & Logistics Software',
     meta: {
-      title: pick(district, 'meta-title', META_TITLE_VARIANTS)(ctx),
+      title: pick(district, 'meta-title', META_TITLE_VARIANTS)(ctx) + (SHARED_NAMES.has(district) ? ` (${state})` : ''),
       description: pick(district, 'meta-desc', META_DESCRIPTION_VARIANTS)(ctx),
     },
     intro: {
@@ -172,7 +175,7 @@ export function buildStatePageData({ state, districtCount }) {
     productSlug: 'transport-software',
     tagline: 'Transport & Logistics Software',
     meta: {
-      title: `Transport Software in ${state} | Aadhirai Transport & Logistics`,
+      title: `Transport Software in ${state}: All Districts | Aadhirai Transport & Logistics`,
       description: `Transport and logistics software for fleets across ${state}. Quotation-to-invoice conversion, live GPS tracking, and fleet management. Covering ${districtCount} districts.`,
     },
     intro: {

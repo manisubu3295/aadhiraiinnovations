@@ -2,6 +2,7 @@ import express from 'express'
 import rateLimit from 'express-rate-limit'
 import { prisma } from '../prismaClient.js'
 import { getSettings } from '../settings.js'
+import { sendToCrm } from '../crm.js'
 import { getTemplate, renderTemplate, htmlToText } from '../emailTemplates.js'
 import { sendMail } from '../mailer.js'
 import { sendWhatsApp, getStaffNotifyNumbers } from '../whatsapp.js'
@@ -53,6 +54,7 @@ router.post('/', inquiryLimiter, async (req, res) => {
         notes: notesLines.join('\n'),
       },
     })
+    sendToCrm(lead, { product: trimmedProduct })
 
     const settings = await getSettings()
     const templateVars = {
@@ -62,7 +64,7 @@ router.post('/', inquiryLimiter, async (req, res) => {
       product: trimmedProduct,
       teamSize: trimmedTeamSize || '-',
       locations: trimmedLocations || '-',
-      message: trimmedMessage ? trimmedMessage.replace(/\n/g, '<br/>') : '-',
+      message: trimmedMessage ? trimmedMessage : '-',
     }
 
     if (settings.enquiryNotifyEmail || settings.ticketNotifyEmail) {

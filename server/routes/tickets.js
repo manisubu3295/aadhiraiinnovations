@@ -323,7 +323,7 @@ router.post('/:id/messages', upload.array('attachments', 5), async (req, res) =>
     const { subject, html } = renderTemplate(tpl, {
       ticketNumber: ticket.ticketNumber,
       subject: ticket.subject,
-      body: trimmedBody.replace(/\n/g, '<br/>'),
+      body: trimmedBody,
     })
     sendMail({
       to: ticket.createdBy.email,

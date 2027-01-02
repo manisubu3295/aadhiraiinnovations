@@ -2,12 +2,12 @@ import LegalPageLayout from '../components/layout/LegalPageLayout'
 
 function PrivacyPolicyPage() {
   return (
-    <LegalPageLayout title="Privacy Policy" effectiveDate="27 July 2026">
+    <LegalPageLayout title="Privacy Policy" effectiveDate="2 January 2027">
       <section>
         <p>
           This policy explains what personal information Aadhirai Innovations ("we", "us") collects
-          through aadhiraiinnovations.com, our Medora+ and Medora Offline pharmacy software, our free
-          browser-based tools, and our client portal, and how that information is used. It does not
+          through aadhiraiinnovations.com, our Medora+ and Medora Offline pharmacy software
+          and our client portal, and how that information is used. It does not
           cover separate written agreements you sign with us for consulting engagements — those are
           governed by the terms of that specific agreement.
         </p>
@@ -17,7 +17,7 @@ function PrivacyPolicyPage() {
         <h2>Information we collect</h2>
         <p><strong>Information you give us directly:</strong></p>
         <ul>
-          <li>Contact/enquiry form submissions — name, company, and your message</li>
+          <li>Contact/enquiry form submissions — name, phone number, company, city, and your message</li>
           <li>Medora Offline trial downloads and subscription requests — name, email, phone/WhatsApp number, and business name</li>
           <li>License purchases — the above, plus your device's Machine ID (used to lock the license to your device) and payment confirmation details from our payment processor</li>
           <li>Client portal accounts — name, company, email, phone, billing address, and GST number, used to generate invoices and quotations</li>
@@ -33,6 +33,12 @@ function PrivacyPolicyPage() {
             store a log of visitor IPs or locations.
           </li>
           <li>Standard server logs (timestamps, error logs) kept for security and debugging.</li>
+          <li>
+            Usage information collected by Google Analytics, Google Tag Manager and Microsoft
+            Clarity: the pages you visit, how you reached them, your device and browser, your
+            approximate location, and how you use a page (clicks and scrolling, which Clarity can
+            replay as a recording of the visit).
+          </li>
         </ul>
       </section>
 
@@ -45,6 +51,7 @@ function PrivacyPolicyPage() {
           <li>To send service and transactional emails (e.g. license delivery, invoices, ticket updates) and, where you've opted into or initiated it, WhatsApp messages</li>
           <li>To maintain client accounts, projects, tickets, and billing records in our internal systems</li>
           <li>To keep the site and our systems secure and working correctly</li>
+          <li>To see which pages people use and where they get stuck, so we can improve the site</li>
         </ul>
       </section>
 
@@ -62,7 +69,8 @@ function PrivacyPolicyPage() {
         <p>
           We do not sell your personal information. We share it only with the service providers
           necessary to run our business — our payment processor (Razorpay), our transactional email
-          delivery provider, and, if you message us on WhatsApp, Meta's WhatsApp Business Platform —
+          delivery provider, Google and Microsoft for website analytics, and, if you message us on
+          WhatsApp, Meta's WhatsApp Business Platform —
           and when required by law (for example, GST records requested by tax authorities).
         </p>
       </section>
@@ -70,9 +78,16 @@ function PrivacyPolicyPage() {
       <section>
         <h2>Cookies</h2>
         <p>
-          We use only essential, functional cookies — for example, to keep you signed in to the
-          client portal or admin panel. We do not currently use advertising or analytics tracking
-          cookies on this site.
+          We use functional cookies, for example to keep you signed in to the client portal. We
+          also use analytics cookies from Google Analytics and Microsoft Clarity to measure how the
+          site is used. We do not use them to show you advertisements on this site.
+        </p>
+        <p>
+          You can block or delete cookies in your browser settings and the site will still work,
+          although you may need to sign in again. Google describes how it uses this data in its{' '}
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">privacy policy</a>,
+          and Microsoft in its{' '}
+          <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noreferrer">privacy statement</a>.
         </p>
       </section>
 

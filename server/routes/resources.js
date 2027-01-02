@@ -2,6 +2,7 @@ import express from 'express'
 import rateLimit from 'express-rate-limit'
 import { prisma } from '../prismaClient.js'
 import { getSettings } from '../settings.js'
+import { sendToCrm } from '../crm.js'
 import { getTemplate, renderTemplate, htmlToText } from '../emailTemplates.js'
 import { sendMail } from '../mailer.js'
 
@@ -48,6 +49,7 @@ router.post('/download', downloadLimiter, async (req, res) => {
         source: `Resource Download — ${resource.name}`,
       },
     })
+    sendToCrm(lead)
 
     const settings = await getSettings()
     const staffEmail = settings.enquiryNotifyEmail || settings.ticketNotifyEmail

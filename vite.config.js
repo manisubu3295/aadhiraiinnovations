@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react(), tailwindcss()],
   server: {
     proxy: {
@@ -15,7 +15,8 @@ export default defineConfig({
   },
   build: {
     rollupOptions: {
-      output: {
+      // The server build used for pre-rendering keeps React external, so it takes no vendor chunks.
+      output: isSsrBuild ? {} : {
         // Vendor code split into its own chunks so they cache independently from app code and
         // from each other — a deploy that only changes page/component code doesn't invalidate
         // the vendor cache for a returning visitor (2026-08 perf audit: the single bundled
@@ -27,4 +28,4 @@ export default defineConfig({
       },
     },
   },
-})
+}))

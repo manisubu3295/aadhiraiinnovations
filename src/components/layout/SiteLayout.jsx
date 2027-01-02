@@ -47,12 +47,12 @@ const SEO = {
     canonical: 'https://www.aadhiraiinnovations.com/about',
   },
   '/contact': {
-    title: 'Contact Aadhirai Innovations — Book a Production Readiness Audit',
+    title: 'Contact Aadhirai Innovations — Software for Pharmacy, Clinic, Retail & Transport',
     description:
-      'Get in touch with Aadhirai Innovations to discuss a Production Readiness Audit, Architecture Advisory Retainer, or Fixed-Scope Engineering engagement.',
+      'Talk to Aadhirai Innovations about pharmacy, clinic, lab, billing or transport software. Call or WhatsApp +91 8508716957. We reply within one business day.',
     ogTitle: 'Contact | Aadhirai Innovations',
     ogDescription:
-      'Book a Production Readiness Audit or discuss an architecture engagement. We respond within one business day.',
+      'Tell us what you run. We reply within one business day, in English or Tamil.',
     canonical: 'https://www.aadhiraiinnovations.com/contact',
   },
   '/privacy-policy': {
@@ -114,24 +114,6 @@ const SEO = {
     ogDescription:
       'The offline pharmacy billing and inventory system built for Indian pharmacies — GST-compliant, works with zero internet after install, data never leaves your computer. Free trial.',
     canonical: 'https://www.aadhiraiinnovations.com/products/medora-offline',
-  },
-  '/products/hr-inventory': {
-    title: 'HRM Software India — HR & Inventory Management | Aadhirai Innovations',
-    description:
-      'HRM software for growing Indian businesses — employee records, leave, attendance, payroll, shift scheduling, and real-time inventory in one system. Free demo available.',
-    ogTitle: 'HR & Inventory — HRM Software India | Aadhirai Innovations',
-    ogDescription:
-      'Complete HRM software: employee records, leave and attendance, payroll data, shift scheduling, and inventory control. Built for growing Indian businesses.',
-    canonical: 'https://www.aadhiraiinnovations.com/products/hr-inventory',
-  },
-  '/products/transport-logistics': {
-    title: 'Transport & Logistics Software India — Quotation, Invoicing, Fleet Tracking | Aadhirai Innovations',
-    description:
-      'Transport and logistics software for Indian fleet operators — quotation-to-invoice conversion, live GPS driver tracking, delivery job tracking, fleet management, and revenue reporting in one system. Free live demo available.',
-    ogTitle: 'Transport & Logistics Software India | Aadhirai Innovations',
-    ogDescription:
-      'Quotation-to-invoice conversion, live GPS driver tracking, delivery job tracking, fleet management, and revenue reporting — built for transport and logistics companies.',
-    canonical: 'https://www.aadhiraiinnovations.com/products/transport-logistics',
   },
   '/products/clinic-pharmacy': {
     title: 'Clinic Pharmacy Software India — Billing & Medicine Stock for Clinics | Aadhirai Innovations',
@@ -236,8 +218,6 @@ const SEO = {
   },
 }
 
-const DEFAULT_SEO = SEO['/']
-
 function SiteLayout() {
   const { pathname, hash } = useLocation()
 
@@ -281,20 +261,15 @@ function SiteLayout() {
     }
   }, [pathname, hash])
 
-  /* Fallback SEO for this route, rendered as a <Helmet> further up this component's
-     JSX below — any page rendered via <Outlet /> that mounts its own <Helmet> (all the
-     dynamic/local-SEO pages do) is nested deeper and always wins per-tag, no DOM-mutation
-     race involved. Routes with a specific SEO[pathname] entry get it exactly; anything
-     else (including every dynamic city/state/district page) falls back to the homepage's
-     tags here until/unless its own page-level Helmet overrides them. */
-  const seoConfig = SEO[pathname] ?? DEFAULT_SEO
-  // AI course pages set every tag themselves. On React 19 these fallback tags are not replaced by a
-  // page's own <Helmet> but added next to it, which would give those pages two canonicals.
-  const pageOwnsSeo = pathname.startsWith('/ai-course')
+  /* Head tags for the static routes listed in SEO. Every other page renders its own, because on
+     React 19 a page's <Helmet> does not replace these tags, it adds to them. */
+  // "/pricing/" is the same page as "/pricing".
+  const seoPath = pathname.replace(/(.)\/+$/, '$1')
+  const seoConfig = SEO[seoPath] ?? (seoPath.startsWith('/forum/') ? SEO['/forum'] : undefined)
 
   return (
     <div className="min-h-screen bg-white text-[#0B1F3A]">
-      {!pageOwnsSeo && (
+      {seoConfig && (
         <Helmet>
           <title>{seoConfig.title}</title>
           <meta name="description" content={seoConfig.description} />

@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useJsonLd } from '../hooks/useJsonLd.js'
+import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import {
@@ -10,81 +11,70 @@ import Container from '../components/ui/Container'
 
 /* ─── Schema: SoftwareApplication + FAQ ──────────────────────────────── */
 function usePageSchema() {
-  useEffect(() => {
-    const schemas = [
-      {
-        '@context': 'https://schema.org',
-        '@type': 'SoftwareApplication',
-        name: 'Medora+',
-        applicationCategory: 'BusinessApplication',
-        operatingSystem: 'Windows, Web',
-        description:
-          'AI-powered pharmacy management software with GST-compliant billing, inventory control, expiry alerts, and cloud sync for Indian pharmacies.',
-        offers: {
-          '@type': 'Offer',
-          seller: { '@type': 'Organization', name: 'Aadhirai Innovations' },
+  const schemas = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: 'Medora+',
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Windows, Web',
+      description:
+        'AI-powered pharmacy management software with GST-compliant billing, inventory control, expiry alerts, and cloud sync for Indian pharmacies.',
+      offers: {
+        '@type': 'Offer',
+        seller: { '@type': 'Organization', name: 'Aadhirai Innovations' },
+      },
+      featureList: [
+        'GST-compliant billing',
+        'AI demand forecasting',
+        'Medicine expiry alerts',
+        'Offline-first with cloud sync',
+        'Real-time inventory management',
+        'Multi-user access control',
+        'Audit-ready reports',
+      ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'What is the best pharmacy billing software in Tamil Nadu?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Medora+ by Aadhirai Innovations is a leading pharmacy billing software built for Tamil Nadu pharmacies. It offers GST-compliant billing, AI stock forecasting, medicine expiry alerts, and works offline — designed specifically for Indian pharmacy operations.',
+          },
         },
-        featureList: [
-          'GST-compliant billing',
-          'AI demand forecasting',
-          'Medicine expiry alerts',
-          'Offline-first with cloud sync',
-          'Real-time inventory management',
-          'Multi-user access control',
-          'Audit-ready reports',
-        ],
-      },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: 'What is the best pharmacy billing software in Tamil Nadu?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Medora+ by Aadhirai Innovations is a leading pharmacy billing software built for Tamil Nadu pharmacies. It offers GST-compliant billing, AI stock forecasting, medicine expiry alerts, and works offline — designed specifically for Indian pharmacy operations.',
-            },
+        {
+          '@type': 'Question',
+          name: 'Does Medora+ work without internet?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Yes. Medora+ is built offline-first. All billing, inventory, and reporting features work without internet. Data syncs to the cloud automatically when connectivity is restored.',
           },
-          {
-            '@type': 'Question',
-            name: 'Does Medora+ work without internet?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Yes. Medora+ is built offline-first. All billing, inventory, and reporting features work without internet. Data syncs to the cloud automatically when connectivity is restored.',
-            },
+        },
+        {
+          '@type': 'Question',
+          name: 'Is Medora+ GST-compliant for Indian pharmacies?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Yes. Medora+ handles HSN codes, GSTIN validation, GST tax breakdowns, and generates audit-ready GST reports for Indian pharmacy billing requirements.',
           },
-          {
-            '@type': 'Question',
-            name: 'Is Medora+ GST-compliant for Indian pharmacies?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Yes. Medora+ handles HSN codes, GSTIN validation, GST tax breakdowns, and generates audit-ready GST reports for Indian pharmacy billing requirements.',
-            },
+        },
+        {
+          '@type': 'Question',
+          name: 'How much does pharmacy management software cost in India?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Medora+ pricing is tailored to pharmacy size and requirements. Contact Aadhirai Innovations via WhatsApp (+91 8508716957) or email for a custom quote.',
           },
-          {
-            '@type': 'Question',
-            name: 'How much does pharmacy management software cost in India?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Medora+ pricing is tailored to pharmacy size and requirements. Contact Aadhirai Innovations via WhatsApp (+91 8508716957) or email for a custom quote.',
-            },
-          },
-        ],
-      },
-    ]
+        },
+      ],
+    },
+  ]
 
-    const scripts = schemas.map((schema) => {
-      const s = document.createElement('script')
-      s.type = 'application/ld+json'
-      s.setAttribute('data-schema', 'pharmacy-page')
-      s.text = JSON.stringify(schema)
-      document.head.appendChild(s)
-      return s
-    })
-
-    return () => scripts.forEach((s) => s.remove())
-  }, [])
+  useJsonLd(schemas)
 }
 
 /* ─── Data ──────────────────────────────────────────────────────────── */

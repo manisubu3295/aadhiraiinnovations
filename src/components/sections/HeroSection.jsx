@@ -139,7 +139,7 @@ function HeroSection() {
         style={{ background: 'radial-gradient(circle, #6366f1, transparent 70%)' }}
       />
 
-      <Container className="relative z-10 py-24 lg:py-0 lg:min-h-screen lg:flex lg:items-center">
+      <Container className="relative z-10 pt-8 pb-16 sm:py-24 lg:py-0 lg:min-h-screen lg:flex lg:items-center">
         <div className="grid w-full gap-12 lg:grid-cols-[1fr_1.08fr] lg:gap-16 xl:gap-20">
 
           {/* ── LEFT: Copy ─────────────────────────────────────────────── */}
@@ -161,7 +161,7 @@ function HeroSection() {
                 transition={slideTransition}
               >
                 {/* Eyebrow */}
-                <div className="mb-7">
+                <div className="mb-5 sm:mb-7">
                   <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.04] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/38">
                     <span className={`inline-block h-1.5 w-1.5 flex-none rounded-full ${slide.dotColor}`} />
                     {slide.eyebrow}
@@ -181,12 +181,12 @@ function HeroSection() {
                 </h1>
 
                 {/* Sub */}
-                <p className="mt-6 max-w-[42ch] text-[15px] leading-[1.9] text-white/44">
+                <p className="mt-6 max-w-[42ch] text-[15px] leading-[1.9] text-white/65">
                   {slide.sub}
                 </p>
 
                 {/* Credentials strip */}
-                <div className="mt-8 flex items-center gap-5">
+                <div className="mt-8 hidden items-center gap-5 sm:flex">
                   <div className="h-px flex-1 bg-white/[0.07]" />
                   <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/22">
                     {slide.strip}
@@ -195,7 +195,7 @@ function HeroSection() {
                 </div>
 
                 {/* CTAs */}
-                <div className="mt-8 flex flex-wrap items-center gap-5">
+                <div className="mt-6 flex flex-wrap items-center gap-5 sm:mt-8">
                   <a
                     href={slide.primaryCta.href}
                     className="group inline-flex items-center gap-2.5 rounded-sm bg-white px-7 py-[14px] text-[13.5px] font-bold tracking-[0.01em] text-[#050d1a] shadow-[0_1px_0_rgba(255,255,255,0.18)_inset,0_8px_36px_rgba(0,0,0,0.42)] transition-all hover:bg-white/93 hover:shadow-[0_8px_48px_rgba(0,0,0,0.52)] active:scale-[0.985]"

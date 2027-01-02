@@ -21,11 +21,76 @@
       "destination": "/moibook/privacy/index.html"
     },
     {
+      "source": "/admin",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/admin/(.*)",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/portal",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/portal/(.*)",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/forum/(.*)",
+      "destination": "/app.html"
+    },
+    {
       "source": "/(.*)",
-      "destination": "/index.html"
+      "destination": "/$1/index.html"
     }
   ],
   "redirects": [
+    {
+      "source": "/pharmacy-billing-software/warangal-telangana",
+      "destination": "/pharmacy-billing-software/warangal",
+      "permanent": true
+    },
+    {
+      "source": "/hrm-software/warangal-telangana",
+      "destination": "/hrm-software/warangal",
+      "permanent": true
+    },
+    {
+      "source": "/transport-software/warangal-telangana",
+      "destination": "/transport-software/warangal",
+      "permanent": true
+    },
+    {
+      "source": "/pharmacy-billing-software/kanchipuram",
+      "destination": "/pharmacy-billing-software/kancheepuram",
+      "permanent": true
+    },
+    {
+      "source": "/pharmacy-billing-software/tiruchirappalli",
+      "destination": "/pharmacy-billing-software/trichy",
+      "permanent": true
+    },
+    {
+      "source": "/hrm-software/bengaluru-bangalore-urban",
+      "destination": "/hrm-software/bengaluru",
+      "permanent": true
+    },
+    {
+      "source": "/transport-software/bengaluru-bangalore-urban",
+      "destination": "/transport-software/bengaluru",
+      "permanent": true
+    },
+    {
+      "source": "/transport-software/mumbai",
+      "destination": "/transport-software/mumbai-city",
+      "permanent": true
+    },
+    {
+      "source": "/transport-software/new-delhi",
+      "destination": "/transport-software/delhi",
+      "permanent": true
+    },
     {
       "source": "/tools",
       "destination": "/",

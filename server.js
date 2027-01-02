@@ -1,3 +1,4 @@
+import fs from 'node:fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
 import express from 'express'
@@ -6,6 +7,10 @@ import helmet from 'helmet'
 import cookieParser from 'cookie-parser'
 import rateLimit from 'express-rate-limit'
 import dotenv from 'dotenv'
+import { getGoogleRating } from './server/googleRating.js'
+import { handleEnquiry } from './server/enquiry.js'
+import { sendToCrm } from './server/crm.js'
+import { prisma } from './server/prismaClient.js'
 import authRoutes from './server/routes/auth.js'
 import adminRoutes from './server/routes/admin.js'
 import employeeRoutes from './server/routes/employee.js'
@@ -73,6 +78,15 @@ app.use('/api/geo', geoRoutes)
 app.use('/api/forum', forumRoutes)
 app.use('/api/admin/forum', forumAdminRoutes)
 
+app.get('/api/google-rating', async (_req, res) => {
+  try {
+    res.json((await getGoogleRating()) ?? {})
+  } catch (error) {
+    console.error('Google rating lookup failed:', error.message)
+    res.json({})
+  }
+})
+
 app.get('/api/health', (req, res) => {
   res.status(200).json({ status: 'ok' })
 })
@@ -86,60 +100,51 @@ const enquiryLimiter = rateLimit({
 })
 
 app.post('/api/enquiry', enquiryLimiter, async (req, res) => {
-  try {
-    const settings = await getSettings()
-    if (!settings.smtpHost || !settings.enquiryNotifyEmail) {
-      return res.status(500).json({
-        success: false,
-        message: 'Missing SMTP configuration.',
+  const result = await handleEnquiry(req.body, {
+    saveLead: async (data) => {
+      let lead
+      try {
+        lead = await prisma.lead.create({ data })
+        return lead
+      } finally {
+        // Sent even if our own database could not save it. Not awaited: the visitor does not wait.
+        sendToCrm(lead ?? data, { city: String(req.body?.city ?? '') })
+      }
+    },
+    notify: async (vars, lead) => {
+      const settings = await getSettings()
+      if (!settings.smtpHost || !settings.enquiryNotifyEmail) {
+        console.error('Enquiry email not sent: SMTP is not configured.')
+        return false
+      }
+      const tpl = await getTemplate('ENQUIRY_STAFF_NOTIFY')
+      // The stored template has no contact line, so it goes with the message.
+      const contact = String(req.body?.contact ?? '').trim()
+      const message = contact && !vars.message.includes(contact) ? `Contact: ${contact}\n${vars.message}` : vars.message
+      const { subject, html } = renderTemplate(tpl, { ...vars, message })
+      await deliverMail({
+        to: settings.enquiryNotifyEmail,
+        replyTo: contact.includes('@') ? contact : settings.enquiryReplyTo || undefined,
+        subject,
+        text: htmlToText(html),
+        html,
+        meta: { templateKey: 'ENQUIRY_STAFF_NOTIFY', relatedType: 'ENQUIRY', relatedId: lead?.id },
       })
-    }
-
-    const { name = '', company = '', city = '', message = '' } = req.body ?? {}
-
-    const trimmedName = String(name).trim()
-    const trimmedCompany = String(company).trim()
-    const trimmedCity = String(city).trim()
-    const trimmedMessage = String(message).trim()
-
-    if (!trimmedName || !trimmedMessage) {
-      return res.status(400).json({
-        success: false,
-        message: 'Name and message are required.',
-      })
-    }
-
-    const tpl = await getTemplate('ENQUIRY_STAFF_NOTIFY')
-    const { subject, html } = renderTemplate(tpl, {
-      name: trimmedName,
-      company: trimmedCompany || '-',
-      city: trimmedCity || '-',
-      message: trimmedMessage.replace(/\n/g, '<br/>'),
-    })
-
-    await deliverMail({
-      to: settings.enquiryNotifyEmail,
-      replyTo: settings.enquiryReplyTo || undefined,
-      subject,
-      text: htmlToText(html),
-      html,
-      meta: { templateKey: 'ENQUIRY_STAFF_NOTIFY', relatedType: 'ENQUIRY' },
-    })
-
-    res.status(200).json({ success: true, message: 'Enquiry sent successfully.' })
-  } catch (error) {
-    console.error('Enquiry email send failed:', error)
-    res.status(500).json({ success: false, message: 'Failed to send enquiry.' })
-  }
+      return true
+    },
+  })
+  res.status(result.status).json(result.body)
 })
 
 // On a self-hosted Linux server (not Vercel), this process also serves the built SPA
 // so nginx/PM2 only need to point at one Node process. Run `npm run build` first.
 if (process.env.NODE_ENV === 'production') {
   const distPath = path.join(__dirname, 'dist')
-  app.use(express.static(distPath))
+  app.use(express.static(distPath, { redirect: false }))
   app.get(/^(?!\/api\/).*/, (req, res) => {
-    res.sendFile(path.join(distPath, 'index.html'))
+    // A pre-rendered page if there is one, otherwise the plain shell.
+    const page = path.join(distPath, path.normalize(req.path), 'index.html')
+    res.sendFile(page.startsWith(distPath) && fs.existsSync(page) ? page : path.join(distPath, 'app.html'))
   })
 }
 
