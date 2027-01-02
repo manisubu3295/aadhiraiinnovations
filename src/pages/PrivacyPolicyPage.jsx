@@ -34,13 +34,6 @@ function PrivacyPolicyPage() {
           </li>
           <li>Standard server logs (timestamps, error logs) kept for security and debugging.</li>
         </ul>
-        <p><strong>Our free tools (GST Calculator, PDF/DOCX converters, PDF Editor, and similar):</strong></p>
-        <ul>
-          <li>
-            Files you open in these tools are processed entirely in your own browser. They are never
-            uploaded to our servers and we never see their contents.
-          </li>
-        </ul>
       </section>
 
       <section>

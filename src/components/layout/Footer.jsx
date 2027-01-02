@@ -95,7 +95,7 @@ function Footer() {
               </ul>
             </div>
 
-            {/* Tools */}
+            {/* E-learning + Resources */}
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-slate-400 mb-5">E-learning</p>
               <ul className="space-y-3 mb-8">
@@ -105,14 +105,9 @@ function Footer() {
                 <li><Link to="/ai-course/tamil"                className="text-[13.5px] text-slate-500 hover:text-[#0B1F3A] transition-colors">AI Course in Tamil</Link></li>
                 <li><Link to="/ai-course/state/tamil-nadu"     className="text-[13.5px] text-slate-500 hover:text-[#0B1F3A] transition-colors">AI Course in Tamil Nadu</Link></li>
               </ul>
-              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-slate-400 mb-5">Free Tools</p>
+              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-slate-400 mb-5">Resources</p>
               <ul className="space-y-3">
-                <li><Link to="/tools"                          className="text-[13.5px] text-slate-500 hover:text-[#0B1F3A] transition-colors">All Tools</Link></li>
-                <li><Link to="/resources"                      className="text-[13.5px] text-slate-500 hover:text-[#0B1F3A] transition-colors">Resources</Link></li>
-                <li><Link to="/tools/gst-calculator"           className="text-[13.5px] text-slate-500 hover:text-[#0B1F3A] transition-colors">GST Calculator</Link></li>
-                <li><Link to="/tools/docx-to-pdf-converter"    className="text-[13.5px] text-slate-500 hover:text-[#0B1F3A] transition-colors">DOCX to PDF</Link></li>
-                <li><Link to="/tools/pdf-to-docx-converter"    className="text-[13.5px] text-slate-500 hover:text-[#0B1F3A] transition-colors">PDF to DOCX</Link></li>
-                <li><Link to="/tools/pdf-editor"               className="text-[13.5px] text-slate-500 hover:text-[#0B1F3A] transition-colors">PDF Editor</Link></li>
+                <li><Link to="/resources"                      className="text-[13.5px] text-slate-500 hover:text-[#0B1F3A] transition-colors">Compliance Checklist</Link></li>
               </ul>
             </div>
 

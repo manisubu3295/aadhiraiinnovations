@@ -33,21 +33,11 @@ function TermsOfServicePage() {
       </section>
 
       <section>
-        <h2>Free tools</h2>
-        <p>
-          Our GST Calculator, document converters, PDF editor, and similar tools are provided free of
-          charge, "as is", on a best-effort basis, with no warranty of accuracy or fitness for a
-          particular purpose. You're responsible for independently verifying any output — especially
-          GST or tax calculations — before relying on it for filings or business decisions.
-        </p>
-      </section>
-
-      <section>
         <h2>Acceptable use</h2>
         <p>You agree not to:</p>
         <ul>
           <li>Reverse-engineer, decompile, or redistribute Medora+ or Medora Offline outside the terms of your license</li>
-          <li>Use the site or tools for any unlawful purpose</li>
+          <li>Use the site for any unlawful purpose</li>
           <li>Scrape, systematically harvest, or overload our servers, including our location pages, with automated requests</li>
           <li>Attempt to circumvent license activation or Machine ID locking</li>
         </ul>
@@ -72,7 +62,7 @@ function TermsOfServicePage() {
       <section>
         <h2>Limitation of liability</h2>
         <p>
-          Our software and free tools are provided "as is" without warranties of any kind. To the
+          Our software is provided "as is" without warranties of any kind. To the
           extent permitted by law, we are not liable for indirect, incidental, or consequential
           damages arising from your use of the site, tools, or licensed software, and our total
           liability for any claim is limited to the amount you paid us for the relevant product.

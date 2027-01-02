@@ -1,12 +1,10 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Link } from 'react-router-dom'
-import { ArrowRight, Download, FileCheck2, CheckCircle2 } from 'lucide-react'
+import { Download, FileCheck2, CheckCircle2 } from 'lucide-react'
 import Container from '../components/ui/Container'
 import ToolFaqSection from '../components/tools/ToolFaqSection'
 import ToolCta from '../components/tools/ToolCta'
 import { API_BASE } from '../lib/apiBase'
-import toolsDirectory from '../data/toolsDirectory'
 
 function ChecklistDownloadForm() {
   const [formData, setFormData] = useState({ name: '', email: '' })
@@ -136,10 +134,10 @@ export default function ResourcesPage() {
               </span>
             </div>
             <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl leading-[1.1] mb-4">
-              Free tools and guides, in one place.
+              A free guide for your pharmacy.
             </h1>
             <p className="text-lg text-white/60 leading-relaxed max-w-2xl">
-              Everything we've built to be genuinely useful, whether or not you ever become a customer.
+              Built to be genuinely useful, whether or not you ever become a customer.
             </p>
           </motion.div>
         </Container>
@@ -184,75 +182,17 @@ export default function ResourcesPage() {
         </Container>
       </section>
 
-      {/* ── Free tools ────────────────────────────────────────────────── */}
-      <section className="bg-slate-50 border-b border-slate-100 py-16 md:py-20 lg:py-24">
-        <Container>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6 }}
-            className="mb-12"
-          >
-            <div className="flex items-center gap-3 mb-5">
-              <div className="h-px w-10 bg-slate-300" />
-              <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-400">
-                Free Tools
-              </span>
-            </div>
-            <h2 className="text-3xl font-semibold tracking-tight text-[#0B1F3A] sm:text-4xl leading-[1.2]">
-              Tools you can use right now
-            </h2>
-            <p className="mt-4 max-w-2xl text-sm text-slate-500 leading-relaxed">
-              No signup, no watermarks. Every category, all in one place — or browse{' '}
-              <Link to="/tools" className="font-medium text-[#0B1F3A] hover:text-[#0B1F3A]/70">
-                the full tools directory
-              </Link>{' '}
-              with search and filters.
-            </p>
-          </motion.div>
-
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {toolsDirectory.map((group, gIdx) => (
-              <motion.div
-                key={group.heading}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.5, delay: gIdx * 0.08 }}
-                className="rounded-xl border border-slate-200 bg-white p-6"
-              >
-                <h3 className="text-sm font-semibold text-[#0B1F3A] mb-4">{group.heading}</h3>
-                <ul className="space-y-2.5">
-                  {group.items.map((item) => (
-                    <li key={item.href}>
-                      <Link
-                        to={item.href}
-                        className="group flex items-center justify-between text-[13.5px] text-slate-600 hover:text-[#0B1F3A] transition-colors"
-                      >
-                        {item.label}
-                        <ArrowRight className="h-3.5 w-3.5 text-slate-300 group-hover:text-[#0B1F3A] group-hover:translate-x-0.5 transition-all" />
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            ))}
-          </div>
-        </Container>
-      </section>
-
       {/* ── FAQ ───────────────────────────────────────────────────────── */}
       <ToolFaqSection
-        title="About These Resources"
+        title="About This Resource"
         items={[
           {
             q: 'Is the compliance checklist specific to my state?',
             a: 'GST rules are national, so the checklist applies across India. It\'s a self-assessment tool, not legal advice — for edge cases, consult a CA.',
           },
           {
-            q: 'Do I need to buy anything to use these resources?',
-            a: 'No. The free tools and the checklist are free to use with no strings attached. We ask for your name and email on the checklist so we can send you the link and occasionally follow up.',
+            q: 'Do I need to buy anything to use the checklist?',
+            a: 'No. The checklist is free to use with no strings attached. We ask for your name and email on the checklist so we can send you the link and occasionally follow up.',
           },
           {
             q: 'Will I be added to a mailing list?',
@@ -264,7 +204,7 @@ export default function ResourcesPage() {
       {/* ── CTA ───────────────────────────────────────────────────────── */}
       <ToolCta
         headline="Need something built for your business?"
-        body="If these tools solve part of the problem but not all of it, we build custom software and automation for pharmacies and growing businesses."
+        body="We build custom software and automation for pharmacies and growing businesses."
         ctas={[
           { label: 'See Our Products', href: '/pricing', primary: true },
           { label: 'Talk to Us', href: 'https://wa.me/918508716957', primary: false },

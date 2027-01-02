@@ -40,11 +40,6 @@ const NAV = [
     ],
   },
   {
-    key: 'tools',
-    label: 'Tools',
-    href: '/tools',
-  },
-  {
     key: 'elearning',
     label: 'E-learning',
     groups: [
@@ -67,7 +62,7 @@ const NAV = [
           { label: 'About', desc: 'Our story and approach', href: '/about' },
           { label: 'Case Studies', desc: 'Real client results, in their own words', href: '/case-studies' },
           { label: 'Blog', desc: 'Guides on pharmacy operations, GST, and business software', href: '/blog' },
-          { label: 'Resources', desc: 'Free tools and a downloadable compliance checklist', href: '/resources' },
+          { label: 'Resources', desc: 'A downloadable compliance checklist', href: '/resources' },
           { label: 'Careers', desc: 'How we hire, and our current opening', href: '/careers' },
           { label: 'Contact', desc: 'Start a conversation', href: '/contact' },
           { label: 'Forum', desc: 'Ask questions, browse answers from our community and team', href: '/forum' },

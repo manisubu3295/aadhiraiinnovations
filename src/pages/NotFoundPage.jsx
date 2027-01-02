@@ -12,7 +12,7 @@ const QUICK_LINKS = [
   { label: 'Aadhirai Billing', desc: 'Multi-tenant billing & inventory — free signup', href: '/products/billing' },
   { label: 'HR & Inventory', desc: 'HRM software with payroll, attendance & inventory', href: '/products/hr-inventory' },
   { label: 'Transport & Logistics', desc: 'Quotation-to-invoice, live GPS driver tracking', href: '/products/transport-logistics' },
-  { label: 'Free Tools', desc: 'GST calculator, PDF tools, and more — no signup', href: '/tools' },
+  { label: 'Pricing', desc: 'Plans for our software products', href: '/pricing' },
   { label: 'Blog', desc: 'Guides on pharmacy operations, GST, and business software', href: '/blog' },
 ]
 

@@ -27,6 +27,26 @@
   ],
   "redirects": [
     {
+      "source": "/tools",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/business-tools",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/document-builder",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/webinar",
       "destination": "/ai-course",
       "permanent": true
