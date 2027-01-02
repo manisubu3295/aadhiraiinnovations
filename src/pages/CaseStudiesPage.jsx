@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, CheckCircle2 } from 'lucide-react'
 import Container from '../components/ui/Container'
 import PatternBackground from '../components/ui/PatternBackground'
 import OutcomeTag from '../components/ui/OutcomeTag'
@@ -15,13 +15,26 @@ function isExternalHref(href) {
   return /^https?:\/\//i.test(href)
 }
 
+function DeliveredList({ items, dark }) {
+  return (
+    <ul className={`space-y-3 text-[15px] leading-[1.7] ${dark ? 'text-white/75' : 'text-[#0B1F3A]/75'}`}>
+      {items.map((item) => (
+        <li key={item} className="flex items-start gap-3">
+          <CheckCircle2 className="mt-1 h-4 w-4 flex-none opacity-50" strokeWidth={1.75} />
+          {item}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 function CaseStudyRow({ study, dark }) {
   // contactName is optional (a company-level account with no named person) — fall back to the
   // client name as the primary attribution rather than rendering a blank name line, and drop the
   // "role · client" line down to just the location so it doesn't read as "· Client · Client".
   const attributionName = study.contactName || study.client
   const detailParts = study.contactName ? [study.role, study.client].filter(Boolean) : []
-  const attributionDetail = [detailParts.join(' · '), study.location].filter(Boolean).join(', ')
+  const attributionDetail = [[detailParts.join(' · '), study.location].filter(Boolean).join(', '), study.source].filter(Boolean).join(' · ')
 
   return (
     <section id={study.slug} className={dark ? 'bg-[#0B1F3A] py-20 md:py-24' : 'bg-white py-20 md:py-24'}>
@@ -51,6 +64,11 @@ function CaseStudyRow({ study, dark }) {
             <p className={`text-[15px] leading-[1.85] mb-7 ${dark ? 'text-white/55' : 'text-slate-600'}`}>
               {study.summary}
             </p>
+            {study.quote && study.delivered && (
+              <div className="mb-7">
+                <DeliveredList items={study.delivered} dark={dark} />
+              </div>
+            )}
             {study.product && (
               isExternalHref(study.product.href) ? (
                 <a
@@ -82,7 +100,10 @@ function CaseStudyRow({ study, dark }) {
             )}
           </motion.div>
 
-          {/* Right: quote */}
+          {/* Right: the client's quote, or what was delivered when there is none */}
+          {!study.quote ? (
+            <DeliveredList items={study.delivered} dark={dark} />
+          ) : (
           <motion.figure
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -119,6 +140,7 @@ function CaseStudyRow({ study, dark }) {
               </div>
             </figcaption>
           </motion.figure>
+          )}
         </div>
       </Container>
     </section>
@@ -140,10 +162,10 @@ export default function CaseStudiesPage() {
           >
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Case Studies</p>
             <h1 className="text-4xl font-semibold tracking-tight text-[#0B1F3A] sm:text-5xl leading-[1.12]">
-              Results, in our clients' own words.
+              Work we've delivered, and what clients say.
             </h1>
             <p className="mt-5 text-base text-slate-600 md:text-lg leading-relaxed">
-              We work with a small number of clients at a time. Here's what they told us, unedited.
+              We work with a small number of clients at a time. Where a client has given us a quote, it is shown unedited.
             </p>
           </motion.div>
         </Container>
@@ -161,8 +183,8 @@ export default function CaseStudiesPage() {
       <section className="bg-slate-50 border-y border-slate-100 py-14">
         <Container>
           <p className="max-w-2xl text-sm text-slate-500 leading-relaxed">
-            We keep this page short on purpose — every story here is a real client, quoted directly, not a
-            composite or a sample. As more clients agree to be featured, we'll add them here.
+            Every story here is a real client, and every quote is their own words, not a composite or a
+            sample. As more clients share their experience, we'll add it here.
           </p>
         </Container>
       </section>

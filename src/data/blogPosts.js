@@ -3,6 +3,150 @@
 // without duplicating this data. BlogPostPage.jsx imports this and looks up by slug,
 // the same way ProductPage.jsx consumes src/data/products.js.
 const blogPosts = {
+  'clinic-pharmacy-software-guide': {
+    slug: 'clinic-pharmacy-software-guide',
+    ctaProduct: 'clinic',
+    title: 'Clinic Pharmacy Software: What a Clinic Dispensary Actually Needs',
+    excerpt: 'A clinic dispensary is not a retail medical shop. Doctor referrals, credit bills and a shared patient list change what the software has to do.',
+    date: 'January 2, 2027',
+    readTime: '3 min read',
+    category: 'Pharmacy Operations',
+    content: `
+# Clinic Pharmacy Software: What a Clinic Dispensary Actually Needs
+
+A pharmacy inside a clinic looks like a medical shop, but it works differently. The patient has just seen a doctor, the doctor may be owed a commission, and some bills are paid later.
+
+## What is different in a clinic dispensary
+
+- **Referrals and commissions.** The clinic needs to know which doctor each sale came from, and what is due to them.
+- **Credit bills.** Regular patients often pay later, so dues and collections must be tracked.
+- **Batch and expiry.** Medicine that expires on the shelf is money lost.
+- **One patient list.** If the clinic has a lab, typing the same patient twice wastes time and causes mistakes.
+
+## Questions to ask before you choose
+
+1. Does billing still work when the internet is down?
+2. Can commission be set per doctor, as a percentage or a fixed amount?
+3. Does it show batch and expiry for every medicine?
+4. Can your accountant take the figures into Tally?
+5. What do you need to install, and on which computer?
+
+## How Aadhirai Clinic Pharmacy handles this
+
+[Aadhirai Clinic Pharmacy](https://www.aadhiraiinnovations.com/products/clinic-pharmacy) does GST and credit billing, batch and expiry stock, purchase orders and goods receipts, doctor referral reports with commissions, and Tally export. It runs on a Windows computer inside the clinic, and other computers use it through a web browser. Paired with [Aadhirai LIMS](https://www.aadhiraiinnovations.com/products/lab-management), the pharmacy and the lab share one patient and doctor list.
+    `,
+    relatedLinks: [
+      { title: 'Aadhirai Clinic Pharmacy', url: '/products/clinic-pharmacy' },
+      { title: 'Aadhirai LIMS', url: '/products/lab-management' },
+      { title: 'Choosing lab software', url: '/blog/lab-software-analyzer-interfacing' },
+    ],
+  },
+  'lab-software-analyzer-interfacing': {
+    slug: 'lab-software-analyzer-interfacing',
+    ctaProduct: 'lims',
+    title: 'Lab Software With Analyzer Interfacing: Stop Typing Results Twice',
+    excerpt: 'When an analyzer sends results straight into the report, typing mistakes go away. What interfacing means and what to check before buying.',
+    date: 'January 2, 2027',
+    readTime: '3 min read',
+    category: 'Lab Management',
+    content: `
+# Lab Software With Analyzer Interfacing: Stop Typing Results Twice
+
+In many labs the analyzer prints a result, and someone types it again into the report. Every retyped number is a chance for a mistake, and it takes time on a busy morning.
+
+## What analyzer interfacing means
+
+The analyzer is connected to the lab software by network or serial cable. It sends results using a standard language, usually **HL7** or **ASTM**, and they arrive against the right sample. Staff check and approve them instead of typing them.
+
+## What to check before you buy
+
+- **Your analyzer models.** Ask the vendor to confirm each one. "Supports HL7" does not promise that your machine is ready on day one.
+- **Barcodes.** Barcode labels on tubes keep results matched to the right patient.
+- **Approval steps.** Someone should verify results before a report is released.
+- **Quality control.** QC charts and rules should be part of the system, not a separate file.
+- **Internet cuts.** Ask whether registration, results and printing carry on without it.
+
+## How Aadhirai LIMS handles this
+
+[Aadhirai LIMS](https://www.aadhiraiinnovations.com/products/lab-management) connects to analyzers over HL7 and ASTM, tracks samples by barcode, has verify and approve steps, runs QC with Westgard rules and Levey-Jennings charts, and sends reports with QR verification. It runs in the cloud, on your own server, or as a branch server that keeps working offline and syncs later.
+    `,
+    relatedLinks: [
+      { title: 'Aadhirai LIMS', url: '/products/lab-management' },
+      { title: 'Aadhirai Clinic Pharmacy', url: '/products/clinic-pharmacy' },
+      { title: 'Clinic pharmacy guide', url: '/blog/clinic-pharmacy-software-guide' },
+    ],
+  },
+  'construction-purchase-register-from-bill-photo': {
+    slug: 'construction-purchase-register-from-bill-photo',
+    ctaProduct: 'purchase',
+    title: 'Construction Site Purchases: From a Bill Photo to the Site Workbook',
+    excerpt: 'Material bills pile up across sites. How to keep indents, purchase orders, comparisons and stock in one place without typing every bill.',
+    date: 'January 2, 2027',
+    readTime: '3 min read',
+    category: 'Business Systems',
+    content: `
+# Construction Site Purchases: From a Bill Photo to the Site Workbook
+
+A contractor with several sites buys material every day. Bills arrive on paper, each site has its own numbering, and the office spends evenings typing them in before an audit or a client asks.
+
+## Where the time goes
+
+- Typing items, quantities, rates and GST from each bill
+- Writing the indent and purchase order to match
+- Making the quotation comparison
+- Posting the same items again into the site workbook and stock register
+
+## A simpler flow
+
+Photograph the bill at the shop, check what was read, and let the other documents be built from it. The important word is **check**: software that reads a bill can misread a blurred or handwritten one, so a person should confirm the figures before approval.
+
+## How Purchase Register works
+
+[Purchase Register](https://www.aadhiraiinnovations.com/products/purchase-register) reads items, quantities, rates and GST from a photo or PDF of a vendor bill. It then prepares the indent, the purchase or work order with each site's own numbering, and the rate comparison, and posts approved items into the site workbook and stock register. Everything for one purchase downloads as a single PDF or Excel file. It works in the browser and as an Android app.
+    `,
+    relatedLinks: [
+      { title: 'Purchase Register', url: '/products/purchase-register' },
+      { title: 'Inventory tracking guide', url: '/blog/inventory-tracking-pharmacies' },
+      { title: 'ERP for small business', url: '/blog/erp-small-business' },
+    ],
+  },
+  'moi-book-tamil-moi-register-app': {
+    slug: 'moi-book-tamil-moi-register-app',
+    ctaProduct: 'moibook',
+    title: 'Moi Book: Recording Moi by Speaking in Tamil',
+    excerpt: 'A phone app that replaces the moi notebook at weddings and family functions. Say the name and amount, pick the village, and share the list.',
+    date: 'January 2, 2027',
+    readTime: '3 min read',
+    category: 'Apps',
+    content: `
+# Moi Book: Recording Moi by Speaking in Tamil
+
+At a Tamil wedding or ear-piercing function, someone sits at a table writing moi into a notebook while the queue grows. Later the family has to add it up, and years later find who gave what.
+
+## Moi Book on your phone
+
+[Moi Book](https://www.aadhiraiinnovations.com/products/moi-book) (மொய் புத்தகம்) lets you tap the mic and say the name and amount in Tamil. Pick the village with one tap.
+
+- **Jewels and gifts** recorded in pavun or grams, with a photo
+- **Moi and anbalippu** kept separately, with a warning if a name is entered twice
+- **Final list by village**, shared as a PDF on WhatsApp or exported to Excel
+- **Who gave what, and what you returned**, kept for each person
+- **Works without internet**, and your records stay on your phone
+
+## Tips for function day
+
+1. Charge the phone fully and carry a power bank.
+2. Try a few practice entries the day before, in a noisy room.
+3. Check each entry on screen before taking the next one.
+4. Save a copy of the list when the function ends.
+
+Moi Book is free on Google Play.
+    `,
+    relatedLinks: [
+      { title: 'Moi Book', url: '/products/moi-book' },
+      { title: 'Our other products', url: '/pricing' },
+    ],
+  },
   'pharmacy-billing-101': {
     slug: 'pharmacy-billing-101',
     ctaProduct: 'medora',

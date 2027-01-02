@@ -2,6 +2,9 @@
 // placeholder/composite entries: CaseStudiesPage.jsx's own copy promises visitors every quote
 // here is a real client's own words ("quoted directly, not a composite or a sample").
 //
+// A client who has not given a quote can still have an entry: leave `quote` out and list what was
+// delivered in `delivered`. Never write a quote for them.
+//
 // contactName is optional — when a client gave a company-level account rather than a named
 // person's quote, leave it null/undefined and CaseStudyRow (src/pages/CaseStudiesPage.jsx) falls
 // back to attributing the quote to `client` directly instead of showing a blank name line.
@@ -55,22 +58,6 @@ const caseStudies = [
     product: { name: 'Aadhirai Transport & Logistics', href: '/products/transport-logistics' },
   },
   {
-    slug: 'shanthi-clinic',
-    client: 'Shanthi Clinic',
-    contactName: null,
-    role: null,
-    location: 'Pattukottai',
-    industry: 'Pharmacy',
-    initial: 'S',
-    outcome: 'Reliable support',
-    headline: 'Signed on early, and the support is what has kept them with us.',
-    summary:
-      'Shanthi Clinic in Pattukottai adopted Medora+ for pharmacy billing and stock management early on, and today runs its in-house dispensary on Aadhirai Clinic Pharmacy — the clinic edition built on the same core. What has kept them with Aadhirai Innovations since isn\'t only the software — it\'s been the service and support, from the initial setup through everyday use.',
-    quote:
-      'We started with Medora+ when we were just getting going, and the service and support have been with us the whole way. That\'s what has kept us with Aadhirai Innovations.',
-    product: { name: 'Aadhirai Clinic Pharmacy', href: '/products/clinic-pharmacy' },
-  },
-  {
     slug: 'pr-rajagopala-iyengar',
     client: 'P R Rajagopala Iyengar',
     contactName: null,
@@ -85,6 +72,42 @@ const caseStudies = [
     quote:
       'We wanted a proper website for the business without paying enterprise prices for it. Aadhirai Innovations delivered exactly that — a professional site at a price that worked for us.',
     product: { name: 'Visit prrajagopalaiyengar.com', href: 'https://prrajagopalaiyengar.com/' },
+  },
+  {
+    slug: 'h2o-water-care',
+    client: 'H2O Water Care',
+    location: 'Kumbakonam',
+    industry: 'RO Water Purifier Sales & Service',
+    initial: 'H',
+    outcome: 'Easier daily operations',
+    headline: 'A shop website, and billing that keeps track of every service visit.',
+    summary:
+      'H2O Water Care sells and services water purifiers in Kumbakonam. We built their public website with a product catalogue, and a separate billing system for their staff that covers both new sales and service work.',
+    quote:
+      'We are extremely happy with the software developed for our water purifier business. It is a complete and professional solution that makes our sales, service, customer management, and daily business operations much easier and more efficient. The team understood our business requirements very well and delivered an excellent software solution. Their support, dedication, and professionalism are truly appreciated.',
+    source: 'Google review',
+    delivered: [
+      'Website with products, services and a cart',
+      'Sales bills and service bills',
+      'Bills sent on WhatsApp',
+      'Annual maintenance contracts, service visits and reminders',
+      'Staff attendance, pay and expenses',
+    ],
+    product: { name: 'Visit h2owaterpurifier.com', href: 'https://h2owaterpurifier.com' },
+  },
+  {
+    slug: 'sri-venkateswara-clinic',
+    client: 'Sri Venkateswara Clinic',
+    location: null,
+    industry: 'Healthcare · Clinic',
+    headline: 'Software for both the clinic pharmacy and the lab.',
+    summary:
+      'Sri Venkateswara Clinic uses Aadhirai Clinic Pharmacy for its dispensary and Aadhirai LIMS for its laboratory.',
+    delivered: [
+      'Clinic pharmacy billing and medicine stock',
+      'Laboratory management with analyzer interfacing',
+    ],
+    product: { name: 'Aadhirai LIMS', href: '/products/lab-management' },
   },
 ]
 

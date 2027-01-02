@@ -3,6 +3,26 @@
 // about — previously every post (HR, transport, billing posts included)
 // closed with a hardcoded "modernize your pharmacy operations" pitch.
 const blogCtaConfig = {
+  clinic: {
+    heading: 'Running a dispensary in your clinic?',
+    body: 'Aadhirai Clinic Pharmacy covers billing, batch and expiry stock, purchasing and doctor referrals.',
+    primary: { label: 'See Clinic Pharmacy', href: '/products/clinic-pharmacy' },
+  },
+  lims: {
+    heading: 'Still typing analyzer results by hand?',
+    body: 'Tell us your analyzer models and we will confirm how each one connects to Aadhirai LIMS.',
+    primary: { label: 'See Aadhirai LIMS', href: '/products/lab-management' },
+  },
+  purchase: {
+    heading: 'Tired of typing site bills every evening?',
+    body: 'Purchase Register reads the bill photo and builds the purchase file from it.',
+    primary: { label: 'See Purchase Register', href: '/products/purchase-register' },
+  },
+  moibook: {
+    heading: 'Have a function coming up?',
+    body: 'Moi Book records names and amounts as you speak them, and keeps track for years.',
+    primary: { label: 'See Moi Book', href: '/products/moi-book' },
+  },
   medora: {
     heading: 'Ready to modernize your pharmacy operations?',
     body: 'Medora+ brings everything covered in this guide together — GST compliance, offline operation, expiry tracking, and complete inventory management.',

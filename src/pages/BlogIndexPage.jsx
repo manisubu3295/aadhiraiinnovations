@@ -8,7 +8,8 @@ import HoverCard from '../components/ui/HoverCard'
 import FinalCtaSection from '../components/sections/FinalCtaSection'
 import blogPosts from '../data/blogPosts'
 
-const posts = Object.values(blogPosts)
+// Newest first.
+const posts = Object.values(blogPosts).sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
 const categories = ['All', ...new Set(posts.map((p) => p.category))]
 
 /* ─── Schema injection ────────────────────────────────────────────────── */

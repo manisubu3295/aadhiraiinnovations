@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import Container from '../ui/Container'
 import OutcomeTag from '../ui/OutcomeTag'
-import caseStudies from '../../data/caseStudies'
+import allCaseStudies from '../../data/caseStudies'
 
 /* One card in the marquee — a compact version of CaseStudiesPage.jsx's CaseStudyRow, same
    attribution fallback (company-only entries show the client name, not a blank line) so the
@@ -40,6 +40,9 @@ function TestimonialCard({ study }) {
     </Link>
   )
 }
+
+// Only clients who gave a quote.
+const caseStudies = allCaseStudies.filter((study) => study.quote)
 
 export default function TestimonialsMarqueeSection() {
   return (

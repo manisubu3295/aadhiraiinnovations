@@ -19,7 +19,7 @@ const stagger  = { hidden: {}, show: { transition: { staggerChildren: 0.08 } } }
 /* ─── Data ──────────────────────────────────────────────────────────────── */
 const metrics = [
   { value: '15+',   sup: '',      label: 'Software products\n& systems built' },
-  { value: '9+',    sup: '',      label: 'Clients we\'ve\nworked with' },
+  { value: '8+',    sup: '',      label: 'Clients we\'ve\nworked with' },
   { value: '10+',   sup: 'yrs',   label: 'Software engineering\nexperience' },
 ]
 

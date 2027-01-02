@@ -19,19 +19,12 @@ const clients = [
     caseStudy: 'vasantham-pharmacy',
   },
   {
-    name: 'Shanthi Clinic',
-    location: 'Pattukottai',
-    industry: 'Healthcare · Clinic',
-    delivered: ['Clinic Pharmacy', 'Aadhirai LIMS — lab & analyzer interfacing', 'Ongoing support'],
-    status: 'live',
-    caseStudy: 'shanthi-clinic',
-  },
-  {
     name: 'Sri Venkateswara Clinic',
     location: null,
     industry: 'Healthcare · Clinic',
     delivered: ['Clinic Pharmacy', 'Aadhirai LIMS — lab & analyzer interfacing'],
     status: 'live',
+    caseStudy: 'sri-venkateswara-clinic',
   },
   {
     name: 'H2O Water Care',
@@ -40,6 +33,7 @@ const clients = [
     delivered: ['E-commerce website', 'Sales & service billing software', 'SEO'],
     status: 'live',
     url: 'https://h2owaterpurifier.com',
+    caseStudy: 'h2o-water-care',
   },
   {
     name: 'P R Rajagopala Iyengar',
